@@ -57,7 +57,7 @@ Item { // Player instance
     }
     Binding on artUrl {
         when: playerController.hasLiveTrack
-        value: playerController.player?.trackArtUrl ?? ""
+        value: MprisController.coverArtUrlFor(playerController.player)
         restoreMode: Binding.RestoreNone
     }
 
@@ -86,9 +86,10 @@ Item { // Player instance
         }
     }
 
-    Timer { // Force update for prevision
+    // Quickshell extrapolates position locally; keep short clips moving smoothly.
+    Timer {
         running: playerController.hasLiveTrack && playerController.playing
-        interval: 1000
+        interval: 16
         repeat: true
         onTriggered: {
             playerController.player?.positionChanged()
@@ -248,6 +249,8 @@ Item { // Player instance
                     Layout.fillWidth: true
                     font.pixelSize: Appearance.font.pixelSize.large
                     color: blendedColors.colOnLayer0
+                    textFormat: Text.PlainText
+                    maximumLineCount: 1
                     elide: Text.ElideRight
                     text: StringUtils.cleanMusicTitle(playerController.trackTitle) || "Untitled"
                 }
@@ -256,6 +259,8 @@ Item { // Player instance
                     Layout.fillWidth: true
                     font.pixelSize: Appearance.font.pixelSize.smaller
                     color: blendedColors.colSubtext
+                    textFormat: Text.PlainText
+                    maximumLineCount: 1
                     elide: Text.ElideRight
                     text: playerController.trackArtist
                 }

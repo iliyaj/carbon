@@ -21,8 +21,50 @@ Singleton {
     property var _activityHistory: []
     property var _ownerPids: ({})
     property var _cachedArtUrls: ({})
+    property var _playerArtwork: ({})
 
     signal coverArtReady(artUrl: string)
+
+    function artworkTrackKey(player: MprisPlayer): string {
+        return JSON.stringify([
+            String(player.metadata["mpris:trackid"] ?? ""),
+            String(player.metadata["xesam:url"] ?? ""),
+            player.trackTitle,
+            player.trackArtist,
+            player.trackAlbum
+        ])
+    }
+
+    function rememberPlayerArtwork(player: MprisPlayer): void {
+        const artUrl = String(player?.trackArtUrl ?? "")
+        if (artUrl.length === 0 || !hasTrackData(player))
+            return
+
+        const key = artworkTrackKey(player)
+        const length = player.lengthSupported ? player.length : 0
+        const previous = _playerArtwork[player.dbusName]
+        if (previous?.key === key && previous.artUrl === artUrl && previous.length === length)
+            return
+
+        const updatedArtwork = Object.assign({}, _playerArtwork)
+        updatedArtwork[player.dbusName] = { key, artUrl, length }
+        _playerArtwork = updatedArtwork
+    }
+
+    function coverArtUrlFor(player: MprisPlayer): string {
+        if (!player || !hasTrackData(player))
+            return ""
+
+        if (player.trackArtUrl.length > 0)
+            return player.trackArtUrl
+
+        // X briefly resets the browser metadata, then restores the same video without artwork.
+        const remembered = _playerArtwork[player.dbusName]
+        return remembered?.key === artworkTrackKey(player)
+            && (remembered.length <= 0 || !player.lengthSupported || Math.abs(remembered.length - player.length) <= 2)
+            ? remembered.artUrl
+            : ""
+    }
 
     function coverArtFilePath(artUrl: string): string {
         if (isDirectCoverArt(artUrl)) // no download needed
@@ -156,7 +198,11 @@ Singleton {
         _ownerPids = updatedOwnerPids
     }
 
-    function forgetOwnerPid(dbusName: string): void {
+    function forgetPlayer(dbusName: string): void {
+        const updatedArtwork = Object.assign({}, _playerArtwork)
+        delete updatedArtwork[dbusName]
+        _playerArtwork = updatedArtwork
+
         if (_ownerPids[dbusName] === undefined)
             return
 
@@ -283,9 +329,7 @@ Singleton {
         delegate: Scope {
             required property MprisPlayer modelData
             property string playerDbusName: ""
-            property string playerArtUrl: root.hasTrackData(modelData)
-                ? String(modelData.trackArtUrl ?? "")
-                : ""
+            property string playerArtUrl: root.coverArtUrlFor(modelData)
 
             function downloadCurrentArt(): void {
                 if (coverArtDownloader.running) {
@@ -307,6 +351,10 @@ Singleton {
 
             Connections {
                 target: modelData
+
+                function onMetadataChanged(): void {
+                    root.rememberPlayerArtwork(modelData)
+                }
 
                 function onPlaybackStateChanged(): void {
                     if (modelData?.isPlaying)
@@ -365,11 +413,12 @@ Singleton {
 
             Component.onCompleted: {
                 playerDbusName = modelData.dbusName
+                root.rememberPlayerArtwork(modelData)
                 ownerPidLookup.running = true
                 downloadCurrentArt()
                 Qt.callLater(root.reconcilePlayers)
             }
-            Component.onDestruction: root.forgetOwnerPid(playerDbusName)
+            Component.onDestruction: root.forgetPlayer(playerDbusName)
         }
     }
 

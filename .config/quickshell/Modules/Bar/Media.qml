@@ -72,6 +72,8 @@ Item {
             Layout.fillWidth: true // Ensures the text takes up available space
             Layout.rightMargin: rowLayout.spacing
             horizontalAlignment: Text.AlignHCenter
+            textFormat: Text.PlainText
+            maximumLineCount: 1
             elide: Text.ElideRight // Truncates the text on the right
             color: Appearance.colors.colOnLayer1
             text: `${cleanedTitle}${activePlayer?.trackArtist ? ' • ' + activePlayer.trackArtist : ''}`
