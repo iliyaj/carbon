@@ -36,6 +36,20 @@ nano ~/.config/hypr/user.env
 
 `hypridle.conf` suspends after 30 minutes. Laptop users should review its power policy before relying on it.
 
+### Codex prompt background
+
+In Fish, add `set -lx FORCE_COLOR 1` before `command codex $argv` in your `codex` function to
+make the prompt box blend into the terminal background. This uses the terminal's 16-color
+palette and was verified with Codex CLI 0.172.0. If you are creating the function, save it in
+`$XDG_CONFIG_HOME/fish/functions/codex.fish` (usually `~/.config/fish/functions/codex.fish`).
+
+```fish
+function codex
+    set -lx FORCE_COLOR 1
+    command codex $argv
+end
+```
+
 ### Optional AI note titles and tags
 
 Notes save immediately and show a compact title, with the most recently updated files first. Click anywhere on a card to select it; only the chevron expands its text. The sparkle button regenerates the selected note's title and tags while retaining existing labels. Each card also has Copy, Open in default app, and Delete actions. To generate English titles and topic tags with OpenRouter, install Node.js 22.18 or newer (`sudo pacman -S --needed nodejs`), then create a private configuration file:
