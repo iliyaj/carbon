@@ -36,6 +36,12 @@ nano ~/.config/hypr/user.env
 
 `hypridle.conf` suspends after 30 minutes. Laptop users should review its power policy before relying on it.
 
+### Individual window-control icons
+
+Colored title-bar dots show an icon under the pointer when the patched Hyprbars plugin is installed. With stock Hyprbars, the colored style shows plain dots.
+
+For Hyprland 0.57.2, build Hyprbars from upstream commit `2e03a09a92ba8b0adcd2840a69d84ffc2174b886` with the matching Hyprland headers and [`patches/hyprbars-individual-hover.patch`](patches/hyprbars-individual-hover.patch). Apply the patch from the upstream checkout with `git apply`, then run `make -C hyprbars`. Install the resulting `hyprbars.so` and the upstream `LICENSE` under `${XDG_DATA_HOME:-$HOME/.local/share}/carbon/hyprbars/0.57.2/`. Carbon selects this directory by the running Hyprland version. An explicit `HYPRBARS_PLUGIN` in `user.env` takes precedence.
+
 ### Codex prompt background
 
 In Fish, add `set -lx FORCE_COLOR 1` before `command codex $argv` in your `codex` function to

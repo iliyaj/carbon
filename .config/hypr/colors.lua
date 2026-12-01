@@ -24,62 +24,72 @@ hl.window_rule({
     border_color = "rgba(ffffffAA) rgba(ffffff77)",
 })
 
-local hyprbars = lib.setting("HYPRBARS_PLUGIN",
-    "/var/cache/hyprpm/" .. (os.getenv("USER") or "") .. "/hyprland-plugins/hyprbars.so")
+local data_home = os.getenv("XDG_DATA_HOME") or (lib.home .. "/.local/share")
+local patched_hyprbars = data_home .. "/carbon/hyprbars/" .. hl.version() .. "/hyprbars.so"
+local stock_hyprbars = "/var/cache/hyprpm/" .. (os.getenv("USER") or "") .. "/hyprland-plugins/hyprbars.so"
+local hyprbars = lib.setting("HYPRBARS_PLUGIN", lib.file_exists(patched_hyprbars) and patched_hyprbars or stock_hyprbars)
 local window_controls_enabled = lib.carbon_config_bool("showWindowControls", false)
 
 if window_controls_enabled and lib.file_exists(hyprbars) then hl.plugin.load(hyprbars) end
 
 -- hyprbars places the first button at the bar edge on either side.
-local actions = {
-    close = "hyprctl dispatch 'hl.dsp.window.close()'",
-    maximize = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = [[maximized]], action = [[toggle]] })'",
-    minimize = "hyprctl dispatch 'hl.dsp.window.move({ workspace = [[special]], follow = false })'",
-    float = "hyprctl dispatch 'function() require([[lib]]).toggle_floating() end'",
-}
-
-local button_styles = {
-    light = {
-        { action = "close", icon = "󰅖" },
-        { action = "maximize", icon = "󰖯" },
-        { action = "minimize", icon = "󰖰" },
-        { action = "float", icon = "󰖲" },
+local buttons = {
+    close = {
+        icon = "󰅖",
+        color_icon = "×",
+        color = "rgb(e8918b)",
+        action = "hyprctl dispatch 'hl.dsp.window.close()'",
     },
-    color = {
-        { action = "close", color = "rgb(e8918b)" },
-        { action = "minimize", color = "rgb(e9c98b)" },
-        { action = "maximize", color = "rgb(9bcf92)" },
-        { action = "float", color = "rgb(8fb4e8)" },
+    minimize = {
+        icon = "󰖰",
+        color_icon = "−",
+        color = "rgb(e9c98b)",
+        action = "hyprctl dispatch 'hl.dsp.window.move({ workspace = [[special]], follow = false })'",
+    },
+    maximize = {
+        icon = "󰖯",
+        color_icon = "+",
+        color = "rgb(9bcf92)",
+        action = "hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = [[maximized]], action = [[toggle]] })'",
+    },
+    float = {
+        icon = "󰖲",
+        color_icon = ">",
+        color = "rgb(8fb4e8)",
+        action = "hyprctl dispatch 'function() require([[lib]]).toggle_floating() end'",
     },
 }
 
 if hl.plugin.hyprbars then
     local color = lib.carbon_config_bool("colorControls", false)
-    local buttons = color and button_styles.color or button_styles.light
+    local individual_hover = hl.get_config("plugin.hyprbars.icon_on_hover_individual") ~= nil
+    local order = color and { "close", "minimize", "maximize", "float" }
+        or { "close", "maximize", "minimize", "float" }
 
-    hl.config({
-        plugin = {
-            hyprbars = {
-                bar_text_font = "Rubik, Geist, AR One Sans, Reddit Sans, Inter, Roboto, Ubuntu, Noto Sans, sans-serif",
-                bar_height = 30,
-                bar_padding = 10,
-                bar_button_padding = color and 8 or 5,
-                bar_buttons_alignment = lib.carbon_config_bool("controlsOnLeft", false) and "left" or "right",
-                bar_precedence_over_border = true,
-                bar_part_of_window = true,
-                bar_color = "rgba(131313FF)",
-                col = { text = "rgba(e2e2e2FF)" },
-            },
-        },
-    })
+    local settings = {
+        bar_text_font = "Rubik, Geist, AR One Sans, Reddit Sans, Inter, Roboto, Ubuntu, Noto Sans, sans-serif",
+        bar_height = 30,
+        bar_padding = 10,
+        bar_button_padding = color and 8 or 5,
+        bar_buttons_alignment = lib.carbon_config_bool("controlsOnLeft", false) and "left" or "right",
+        bar_precedence_over_border = true,
+        bar_part_of_window = true,
+        bar_color = "rgba(131313FF)",
+        col = { text = "rgba(e2e2e2FF)" },
+    }
+    if individual_hover then settings.icon_on_hover_individual = color end
+    hl.config({ plugin = { hyprbars = settings } })
 
-    for _, button in ipairs(buttons) do
+    for _, name in ipairs(order) do
+        local button = buttons[name]
+        local icon = button.icon
+        if color then icon = individual_hover and button.color_icon or "" end
         hl.plugin.hyprbars.add_button({
-            bg_color = button.color or "rgba(00000000)",
-            fg_color = "rgb(e2e2e2)",
-            size = color and 13 or 22,
-            icon = button.icon or "",
-            action = actions[button.action],
+            bg_color = color and button.color or "rgba(00000000)",
+            fg_color = color and "rgb(131313)" or "rgb(e2e2e2)",
+            size = color and 14 or 22,
+            icon = icon,
+            action = button.action,
         })
     end
 end
