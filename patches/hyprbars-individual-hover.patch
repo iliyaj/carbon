@@ -1,16 +1,17 @@
 diff --git a/hyprbars/barDeco.cpp b/hyprbars/barDeco.cpp
-index 218b809..74b3398 100644
+index 218b809..edd1c5a 100644
 --- a/hyprbars/barDeco.cpp
 +++ b/hyprbars/barDeco.cpp
-@@ -30,6 +30,7 @@
+@@ -30,6 +30,8 @@
  #include "BarPassElement.hpp"
  
  #include <climits>
++#include <numbers>
 +#include <pango/pangocairo.h>
  
  using namespace Render::GL;
  
-@@ -37,6 +38,18 @@ static CHyprColor configColor(Config::INTEGER color) {
+@@ -37,6 +39,18 @@ static CHyprColor configColor(Config::INTEGER color) {
      return CHyprColor{sc<uint64_t>(color)};
  }
  
@@ -29,7 +30,7 @@ index 218b809..74b3398 100644
  CHyprBar::CHyprBar(PHLWINDOW pWindow) : IHyprWindowDecoration(pWindow) {
      m_pWindow = pWindow;
  
-@@ -52,9 +65,11 @@ CHyprBar::CHyprBar(PHLWINDOW pWindow) : IHyprWindowDecoration(pWindow) {
+@@ -52,9 +66,11 @@ CHyprBar::CHyprBar(PHLWINDOW pWindow) : IHyprWindowDecoration(pWindow) {
      m_pTouchMoveCallback = Event::bus()->m_events.input.touch.motion.listen([&](ITouch::SMotionEvent e, Event::SCallbackInfo& info) { onTouchMove(info, e); });
      m_pMouseMoveCallback = Event::bus()->m_events.input.mouse.move.listen([&](Vector2D c, Event::SCallbackInfo& info) { onMouseMove(c); });
  
@@ -44,7 +45,7 @@ index 218b809..74b3398 100644
  }
  
  CHyprBar::~CHyprBar() {
-@@ -159,7 +174,9 @@ void CHyprBar::onTouchUp(Event::SCallbackInfo& info, ITouch::SUpEvent e) {
+@@ -159,7 +175,9 @@ void CHyprBar::onTouchUp(Event::SCallbackInfo& info, ITouch::SUpEvent e) {
  
  void CHyprBar::onMouseMove(Vector2D coords) {
      // ensure proper redraws of button icons on hover when using hardware cursors
@@ -55,11 +56,12 @@ index 218b809..74b3398 100644
          damageOnButtonHover();
  
      // buttons_on_hover: the buttons only exist while the cursor is over the bar,
-@@ -435,6 +452,37 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
+@@ -435,6 +453,40 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
      }
  }
  
 +static SP<Render::ITexture> renderCenteredButtonIcon(const std::string& icon, const std::string& font, const CHyprColor& color, const int size) {
++    const bool isCloseIcon = icon == "×";
 +    auto* surface = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, size, size);
 +    auto* context = cairo_create(surface);
 +    auto* layout  = pango_cairo_create_layout(context);
@@ -68,7 +70,7 @@ index 218b809..74b3398 100644
 +    pango_font_description_set_weight(desc, PANGO_WEIGHT_BOLD);
 +    pango_layout_set_font_description(layout, desc);
 +    pango_font_description_free(desc);
-+    pango_layout_set_text(layout, icon.c_str(), -1);
++    pango_layout_set_text(layout, isCloseIcon ? "+" : icon.c_str(), -1);
 +
 +    PangoRectangle ink = {};
 +    pango_layout_get_extents(layout, &ink, nullptr);
@@ -78,6 +80,8 @@ index 218b809..74b3398 100644
 +        const double fit = size * 0.72 * PANGO_SCALE / std::max(ink.width, ink.height);
 +        cairo_set_source_rgba(context, color.r, color.g, color.b, color.a);
 +        cairo_translate(context, size / 2.0, size / 2.0);
++        if (isCloseIcon)
++            cairo_rotate(context, std::numbers::pi / 4);
 +        cairo_scale(context, fit, fit);
 +        cairo_move_to(context, -(ink.x + ink.width / 2.0) / PANGO_SCALE, -(ink.y + ink.height / 2.0) / PANGO_SCALE);
 +        pango_cairo_show_layout(context, layout);
@@ -93,7 +97,7 @@ index 218b809..74b3398 100644
  void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, const float scale, const float a) {
      if (g_pGlobalState->config.buttonsOnHover->value() && !m_bBarHovered)
          return;
-@@ -443,7 +491,10 @@ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, c
+@@ -443,7 +495,10 @@ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, c
      const auto BARBUTTONPADDING = g_pGlobalState->config.barButtonPadding->value();
      const auto BARPADDING       = g_pGlobalState->config.barPadding->value();
      const auto ALIGNBUTTONS     = g_pGlobalState->config.barButtonsAlignment->value();
@@ -105,7 +109,7 @@ index 218b809..74b3398 100644
  
      const bool BUTTONSRIGHT = ALIGNBUTTONS != "left";
      const auto visibleCount = getVisibleButtonCount(BARBUTTONPADDING, BARPADDING, Vector2D{barBox->w, barBox->h}, scale);
-@@ -469,8 +520,11 @@ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, c
+@@ -469,8 +524,11 @@ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, c
              // render icon
              auto fgcol = button.userfg ? button.fgcol : (button.bgcol.r + button.bgcol.g + button.bgcol.b < 1) ? CHyprColor(0xFFFFFFFF) : CHyprColor(0xFF000000);
  
@@ -119,7 +123,7 @@ index 218b809..74b3398 100644
              button.m_fIconScale = scale;
          }
  
-@@ -482,12 +536,16 @@ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, c
+@@ -482,12 +540,16 @@ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, c
          CBox       pos   = {iconX, iconY, button.iconTex->m_size.x, button.iconTex->m_size.y};
          pos.round(); // snap to whole pixels, otherwise the icon is sampled at a half-pixel offset and blurs
  
@@ -138,7 +142,7 @@ index 218b809..74b3398 100644
              m_iButtonHoverState ^= (1 << i);
              // damage to get rid of some artifacts when icons are "hidden"
              damageEntire();
-@@ -747,6 +805,42 @@ void CHyprBar::updateRules() {
+@@ -747,6 +809,42 @@ void CHyprBar::updateRules() {
          m_bTitleColorChanged = true;
  }
  
