@@ -10,6 +10,8 @@ import QtQuick.Layouts
 Item {
     id: root
 
+    readonly property var visibleDevices: DeviceBatteries.devices.filter(device => device.name !== "WHOOP THINGO")
+
     Flickable {
         anchors.fill: parent
         clip: true
@@ -25,7 +27,7 @@ Item {
             spacing: 10
 
             Repeater {
-                model: DeviceBatteries.devices
+                model: root.visibleDevices
 
                 BatteryEntry {
                     required property var modelData
@@ -38,7 +40,7 @@ Item {
 
     ColumnLayout {
         anchors.centerIn: parent
-        visible: DeviceBatteries.devices.length === 0
+        visible: root.visibleDevices.length === 0
         spacing: 5
 
         MaterialSymbol {
