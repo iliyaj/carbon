@@ -45,9 +45,9 @@ Item {
                 implicitWidth: 30
                 implicitHeight: 30
                 Layout.alignment: Qt.AlignVCenter
-                Layout.leftMargin: valueIndicatorLeftPadding
-                Layout.topMargin: valueIndicatorVerticalPadding
-                Layout.bottomMargin: valueIndicatorVerticalPadding
+                Layout.leftMargin: root.valueIndicatorLeftPadding
+                Layout.topMargin: root.valueIndicatorVerticalPadding
+                Layout.bottomMargin: root.valueIndicatorVerticalPadding
                 MaterialSymbol { // Icon
                     anchors.centerIn: parent
                     color: root.alert ? root.accentColor : Appearance.colors.colOnLayer0
@@ -58,8 +58,8 @@ Item {
                     }
 
                     text: root.icon
-                    iconSize: 20 + 10 * (root.scaleIcon ? value : 1)
-                    rotation: 180 * (root.rotateIcon ? value : 0)
+                    iconSize: 20 + 10 * (root.scaleIcon ? root.value : 1)
+                    rotation: 180 * (root.rotateIcon ? root.value : 0)
 
                     Behavior on iconSize {
                         animation: Appearance.animation.elementMoveEnter.numberAnimation.createObject(this)
@@ -72,7 +72,7 @@ Item {
             }
             ColumnLayout { // Stuff
                 Layout.alignment: Qt.AlignVCenter
-                Layout.rightMargin: valueIndicatorRightPadding
+                Layout.rightMargin: root.valueIndicatorRightPadding
                 spacing: 5
 
                 RowLayout { // Name fill left, value on the right end

@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -78,10 +80,10 @@ Scope { // Scope
                 windows: [ sidebarRoot ]
                 active: sidebarRoot.visible
                 onActiveChanged: { // Focus the selected tab
-                    if (active) sidebarLeftBackground.children[0].focusActiveItem()
+                    if (grab.active) sidebarLeftBackground.children[0].focusActiveItem()
                 }
                 onCleared: () => {
-                    if (!active) {
+                    if (!grab.active) {
                         sidebarRoot.hide()
                     }
                 }

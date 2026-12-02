@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import "screenshot_preferences.js" as ScreenshotPreferences

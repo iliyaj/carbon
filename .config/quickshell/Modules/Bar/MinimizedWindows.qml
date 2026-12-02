@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -5,7 +7,7 @@ import qs.Modules.Common.Functions
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Widgets
 
 Item {
@@ -29,8 +31,8 @@ Item {
         if (!windowData?.address || workspaceId === undefined)
             return
 
-        Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${workspaceId}, follow = false, window = ${LuaUtils.stringLiteral(`address:${windowData.address}`)} })`)
-        Hyprland.dispatch(`hl.dsp.focus({ window = ${LuaUtils.stringLiteral(`address:${windowData.address}`)} })`)
+        HyprlandApi.Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${workspaceId}, follow = false, window = ${LuaUtils.stringLiteral(`address:${windowData.address}`)} })`)
+        HyprlandApi.Hyprland.dispatch(`hl.dsp.focus({ window = ${LuaUtils.stringLiteral(`address:${windowData.address}`)} })`)
     }
 
     RowLayout {

@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -13,6 +15,9 @@ import Quickshell.Widgets
 Item { // Player instance
     id: playerController
     required property MprisPlayer player
+    readonly property real contentPadding: 13
+    readonly property real popupRounding: Appearance.rounding.screenRounding - Appearance.sizes.elevationMargin + 1
+    readonly property real artRounding: Appearance.rounding.verysmall
     property real trackLength: 0
     property real trackPosition: 0
     property bool playing: false
@@ -61,24 +66,25 @@ Item { // Player instance
         restoreMode: Binding.RestoreNone
     }
 
-    implicitWidth: widgetWidth
-    implicitHeight: widgetHeight
+    implicitWidth: Appearance.sizes.mediaControlsWidth
+    implicitHeight: Appearance.sizes.mediaControlsHeight
 
     component TrackChangeButton: RippleButton {
+        id: trackChangeButton
         implicitWidth: 24
         implicitHeight: 24
 
         property var iconName
-        colBackground: ColorUtils.transparentize(blendedColors.colSecondaryContainer, 1)
-        colBackgroundHover: blendedColors.colSecondaryContainerHover
-        colRipple: blendedColors.colSecondaryContainerActive
+        colBackground: ColorUtils.transparentize(playerController.blendedColors.colSecondaryContainer, 1)
+        colBackgroundHover: playerController.blendedColors.colSecondaryContainerHover
+        colRipple: playerController.blendedColors.colSecondaryContainerActive
 
         contentItem: MaterialSymbol {
             iconSize: Appearance.font.pixelSize.huge
             fill: 1
             horizontalAlignment: Text.AlignHCenter
-            color: blendedColors.colOnSecondaryContainer
-            text: iconName
+            color: playerController.blendedColors.colOnSecondaryContainer
+            text: trackChangeButton.iconName
 
             Behavior on color {
                 animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
@@ -124,19 +130,19 @@ Item { // Player instance
 
     property bool backgroundIsDark: artDominantColor.hslLightness < 0.5
     property QtObject blendedColors: QtObject {
-        property color colLayer0: ColorUtils.mix(Appearance.colors.colLayer0, artDominantColor, (backgroundIsDark && Appearance.m3colors.darkmode) ? 0.6 : 0.5)
-        property color colLayer1: ColorUtils.mix(Appearance.colors.colLayer1, artDominantColor, 0.5)
-        property color colOnLayer0: ColorUtils.mix(Appearance.colors.colOnLayer0, artDominantColor, 0.5)
-        property color colOnLayer1: ColorUtils.mix(Appearance.colors.colOnLayer1, artDominantColor, 0.5)
-        property color colSubtext: ColorUtils.mix(Appearance.colors.colOnLayer1, artDominantColor, 0.5)
-        property color colPrimary: ColorUtils.mix(ColorUtils.adaptToAccent(Appearance.colors.colPrimary, artDominantColor), artDominantColor, 0.5)
-        property color colPrimaryHover: ColorUtils.mix(ColorUtils.adaptToAccent(Appearance.colors.colPrimaryHover, artDominantColor), artDominantColor, 0.3)
-        property color colPrimaryActive: ColorUtils.mix(ColorUtils.adaptToAccent(Appearance.colors.colPrimaryActive, artDominantColor), artDominantColor, 0.3)
-        property color colSecondaryContainer: ColorUtils.mix(Appearance.m3colors.m3secondaryContainer, artDominantColor, 0.15)
-        property color colSecondaryContainerHover: ColorUtils.mix(Appearance.colors.colSecondaryContainerHover, artDominantColor, 0.3)
-        property color colSecondaryContainerActive: ColorUtils.mix(Appearance.colors.colSecondaryContainerActive, artDominantColor, 0.5)
-        property color colOnPrimary: ColorUtils.mix(ColorUtils.adaptToAccent(Appearance.m3colors.m3onPrimary, artDominantColor), artDominantColor, 0.5)
-        property color colOnSecondaryContainer: ColorUtils.mix(Appearance.m3colors.m3onSecondaryContainer, artDominantColor, 0.5)
+        property color colLayer0: ColorUtils.mix(Appearance.colors.colLayer0, playerController.artDominantColor, (playerController.backgroundIsDark && Appearance.m3colors.darkmode) ? 0.6 : 0.5)
+        property color colLayer1: ColorUtils.mix(Appearance.colors.colLayer1, playerController.artDominantColor, 0.5)
+        property color colOnLayer0: ColorUtils.mix(Appearance.colors.colOnLayer0, playerController.artDominantColor, 0.5)
+        property color colOnLayer1: ColorUtils.mix(Appearance.colors.colOnLayer1, playerController.artDominantColor, 0.5)
+        property color colSubtext: ColorUtils.mix(Appearance.colors.colOnLayer1, playerController.artDominantColor, 0.5)
+        property color colPrimary: ColorUtils.mix(ColorUtils.adaptToAccent(Appearance.colors.colPrimary, playerController.artDominantColor), playerController.artDominantColor, 0.5)
+        property color colPrimaryHover: ColorUtils.mix(ColorUtils.adaptToAccent(Appearance.colors.colPrimaryHover, playerController.artDominantColor), playerController.artDominantColor, 0.3)
+        property color colPrimaryActive: ColorUtils.mix(ColorUtils.adaptToAccent(Appearance.colors.colPrimaryActive, playerController.artDominantColor), playerController.artDominantColor, 0.3)
+        property color colSecondaryContainer: ColorUtils.mix(Appearance.m3colors.m3secondaryContainer, playerController.artDominantColor, 0.15)
+        property color colSecondaryContainerHover: ColorUtils.mix(Appearance.colors.colSecondaryContainerHover, playerController.artDominantColor, 0.3)
+        property color colSecondaryContainerActive: ColorUtils.mix(Appearance.colors.colSecondaryContainerActive, playerController.artDominantColor, 0.5)
+        property color colOnPrimary: ColorUtils.mix(ColorUtils.adaptToAccent(Appearance.m3colors.m3onPrimary, playerController.artDominantColor), playerController.artDominantColor, 0.5)
+        property color colOnSecondaryContainer: ColorUtils.mix(Appearance.m3colors.m3onSecondaryContainer, playerController.artDominantColor, 0.5)
 
     }
 
@@ -147,8 +153,8 @@ Item { // Player instance
         id: background
         anchors.fill: parent
         anchors.margins: Appearance.sizes.elevationMargin
-        color: blendedColors.colLayer0
-        radius: root.popupRounding
+        color: playerController.blendedColors.colLayer0
+        radius: playerController.popupRounding
 
         layer.enabled: true
         layer.effect: OpacityMask {
@@ -181,8 +187,8 @@ Item { // Player instance
 
             Rectangle {
                 anchors.fill: parent
-                color: ColorUtils.transparentize(blendedColors.colLayer0, 0.25)
-                radius: root.popupRounding
+                color: ColorUtils.transparentize(playerController.blendedColors.colLayer0, 0.25)
+                radius: playerController.popupRounding
             }
         }
 
@@ -193,20 +199,20 @@ Item { // Player instance
             points: playerController.visualizerPoints
             maxVisualizerValue: playerController.maxVisualizerValue
             smoothing: playerController.visualizerSmoothing
-            color: blendedColors.colPrimary
+            color: playerController.blendedColors.colPrimary
         }
 
         RowLayout {
             anchors.fill: parent
-            anchors.margins: root.contentPadding
+            anchors.margins: playerController.contentPadding
             spacing: 15
 
             Rectangle { // Art background
                 id: artBackground
                 Layout.fillHeight: true
                 implicitWidth: height
-                radius: root.artRounding
-                color: ColorUtils.transparentize(blendedColors.colLayer1, 0.5)
+                radius: playerController.artRounding
+                color: ColorUtils.transparentize(playerController.blendedColors.colLayer1, 0.5)
 
                 layer.enabled: true
                 layer.effect: OpacityMask {
@@ -248,7 +254,7 @@ Item { // Player instance
                     id: trackTitle
                     Layout.fillWidth: true
                     font.pixelSize: Appearance.font.pixelSize.large
-                    color: blendedColors.colOnLayer0
+                    color: playerController.blendedColors.colOnLayer0
                     textFormat: Text.PlainText
                     maximumLineCount: 1
                     elide: Text.ElideRight
@@ -258,7 +264,7 @@ Item { // Player instance
                     id: trackArtist
                     Layout.fillWidth: true
                     font.pixelSize: Appearance.font.pixelSize.smaller
-                    color: blendedColors.colSubtext
+                    color: playerController.blendedColors.colSubtext
                     textFormat: Text.PlainText
                     maximumLineCount: 1
                     elide: Text.ElideRight
@@ -275,7 +281,7 @@ Item { // Player instance
                         anchors.bottomMargin: 5
                         anchors.left: parent.left
                         font.pixelSize: Appearance.font.pixelSize.small
-                        color: blendedColors.colSubtext
+                        color: playerController.blendedColors.colSubtext
                         elide: Text.ElideRight
                         text: `${StringUtils.friendlyTimeForSeconds(playerController.trackPosition)} / ${StringUtils.friendlyTimeForSeconds(playerController.trackLength)}`
                     }
@@ -298,8 +304,8 @@ Item { // Player instance
                             StyledProgressBar {
                                 id: progressBar
                                 anchors.fill: parent
-                                highlightColor: blendedColors.colPrimary
-                                trackColor: blendedColors.colSecondaryContainer
+                                highlightColor: playerController.blendedColors.colPrimary
+                                trackColor: playerController.blendedColors.colSecondaryContainer
                                 value: playerController.trackLength > 0
                                     ? playerController.trackPosition / playerController.trackLength
                                     : 0
@@ -324,15 +330,15 @@ Item { // Player instance
                         onClicked: playerController.player?.togglePlaying()
 
                         buttonRadius: playerController.playing ? Appearance?.rounding.normal : size / 2
-                        colBackground: playerController.playing ? blendedColors.colPrimary : blendedColors.colSecondaryContainer
-                        colBackgroundHover: playerController.playing ? blendedColors.colPrimaryHover : blendedColors.colSecondaryContainerHover
-                        colRipple: playerController.playing ? blendedColors.colPrimaryActive : blendedColors.colSecondaryContainerActive
+                        colBackground: playerController.playing ? playerController.blendedColors.colPrimary : playerController.blendedColors.colSecondaryContainer
+                        colBackgroundHover: playerController.playing ? playerController.blendedColors.colPrimaryHover : playerController.blendedColors.colSecondaryContainerHover
+                        colRipple: playerController.playing ? playerController.blendedColors.colPrimaryActive : playerController.blendedColors.colSecondaryContainerActive
 
                         contentItem: MaterialSymbol {
                             iconSize: Appearance.font.pixelSize.huge
                             fill: 1
                             horizontalAlignment: Text.AlignHCenter
-                            color: playerController.playing ? blendedColors.colOnPrimary : blendedColors.colOnSecondaryContainer
+                            color: playerController.playing ? playerController.blendedColors.colOnPrimary : playerController.blendedColors.colOnSecondaryContainer
                             text: playerController.playing ? "pause" : "play_arrow"
 
                             Behavior on color {

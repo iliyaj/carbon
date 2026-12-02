@@ -48,7 +48,7 @@ RippleButton {
 
     Connections {
         target: Ydotool
-        enabled: isShift
+        enabled: root.isShift
         function onShiftModeChanged() {
             if (Ydotool.shiftMode == 0) {
                 capsLockTimer.hasStarted = false;
@@ -111,9 +111,9 @@ RippleButton {
     contentItem: StyledText {
         id: keyText
         anchors.fill: parent
-        font.family: (isBackspace || isEnter) ? Appearance.font.family.iconMaterial : Appearance.font.family.main
+        font.family: (root.isBackspace || root.isEnter) ? Appearance.font.family.iconMaterial : Appearance.font.family.main
         font.pixelSize: root.shape == "fn" ? Appearance.font.pixelSize.small :
-            (isBackspace || isEnter) ? Appearance.font.pixelSize.huge :
+            (root.isBackspace || root.isEnter) ? Appearance.font.pixelSize.huge :
             Appearance.font.pixelSize.large
         horizontalAlignment: Text.AlignHCenter
         color: root.toggled ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer1

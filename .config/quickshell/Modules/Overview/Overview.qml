@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -7,7 +9,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 Scope {
     id: overviewScope
@@ -40,8 +42,8 @@ Scope {
             id: root
             required property var modelData
             property string searchingText: ""
-            readonly property HyprlandMonitor monitor: Hyprland.monitorFor(root.screen)
-            property bool monitorIsFocused: (Hyprland.focusedMonitor?.id == monitor?.id)
+            readonly property HyprlandApi.HyprlandMonitor monitor: HyprlandApi.Hyprland.monitorFor(root.screen)
+            property bool monitorIsFocused: (HyprlandApi.Hyprland.focusedMonitor?.id == monitor?.id)
             screen: modelData
             visible: GlobalStates.overviewOpen
 
@@ -53,10 +55,11 @@ Scope {
             mask: Region {
                 item: GlobalStates.overviewOpen ? columnLayout : null
             }
-            HyprlandWindow.visibleMask: Region {
+            readonly property Region overviewVisibleMask: Region {
                 item: GlobalStates.overviewOpen ? columnLayout : null
             }
-
+            // The linter misses the HyprlandWindow re-export in Quickshell's type metadata.
+            HyprlandApi.HyprlandWindow.visibleMask: root.overviewVisibleMask // qmllint disable unqualified
 
             anchors {
                 top: true
@@ -65,13 +68,13 @@ Scope {
                 bottom: true
             }
 
-            HyprlandFocusGrab {
+            HyprlandApi.HyprlandFocusGrab {
                 id: grab
                 windows: [ root ]
                 property bool canBeActive: root.monitorIsFocused
                 active: false
                 onCleared: () => {
-                    if (!active) GlobalStates.overviewOpen = false
+                    if (!grab.active) GlobalStates.overviewOpen = false
                 }
             }
 
@@ -119,9 +122,9 @@ Scope {
                     if (event.key === Qt.Key_Escape) {
                         GlobalStates.overviewOpen = false;
                     } else if (event.key === Qt.Key_Left) {
-                        if (!root.searchingText) Hyprland.dispatch("hl.dsp.focus({ workspace = [[r-1]] })");
+                        if (!root.searchingText) HyprlandApi.Hyprland.dispatch("hl.dsp.focus({ workspace = [[r-1]] })");
                     } else if (event.key === Qt.Key_Right) {
-                        if (!root.searchingText) Hyprland.dispatch("hl.dsp.focus({ workspace = [[r+1]] })");
+                        if (!root.searchingText) HyprlandApi.Hyprland.dispatch("hl.dsp.focus({ workspace = [[r+1]] })");
                     }
                 }
 
@@ -166,7 +169,7 @@ Scope {
         }
 	}
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "overviewToggle"
         description: qsTr("Toggles overview on press")
 
@@ -174,7 +177,7 @@ Scope {
             overviewScope.toggleOverview()
         }
     }
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "overviewClose"
         description: qsTr("Closes overview")
 
@@ -182,7 +185,7 @@ Scope {
             GlobalStates.overviewOpen = false
         }
     }
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "overviewClipboardToggle"
         description: qsTr("Toggle clipboard query on overview widget")
 
@@ -195,7 +198,7 @@ Scope {
                 return;
             for (let i = 0; i < overviewVariants.instances.length; i++) {
                 let panelWindow = overviewVariants.instances[i];
-                if (panelWindow.modelData.name == Hyprland.focusedMonitor.name) {
+                if (panelWindow.modelData.name == HyprlandApi.Hyprland.focusedMonitor.name) {
                     overviewScope.dontAutoCancelSearch = true;
                     panelWindow.setSearchingText(
                         ConfigOptions.search.prefix.clipboard

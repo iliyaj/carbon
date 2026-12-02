@@ -327,6 +327,7 @@ Singleton {
         model: Mpris.players
 
         delegate: Scope {
+            id: playerDelegate
             required property MprisPlayer modelData
             property string playerDbusName: ""
             property string playerArtUrl: root.coverArtUrlFor(modelData)
@@ -350,15 +351,15 @@ Singleton {
             onPlayerArtUrlChanged: downloadCurrentArt()
 
             Connections {
-                target: modelData
+                target: playerDelegate.modelData
 
                 function onMetadataChanged(): void {
-                    root.rememberPlayerArtwork(modelData)
+                    root.rememberPlayerArtwork(playerDelegate.modelData)
                 }
 
                 function onPlaybackStateChanged(): void {
-                    if (modelData?.isPlaying)
-                        root.playerBecameActive(modelData)
+                    if (playerDelegate.modelData?.isPlaying)
+                        root.playerBecameActive(playerDelegate.modelData)
                     else
                         root.reconcilePlayers()
                 }
@@ -366,8 +367,8 @@ Singleton {
                 function onTrackChanged(): void {
                     // Quickshell intentionally requires consumers to request position
                     // notifications while displaying a changing progress value.
-                    modelData?.positionChanged()
-                    root.playerChangedTrack(modelData)
+                    playerDelegate.modelData?.positionChanged()
+                    root.playerChangedTrack(playerDelegate.modelData)
                 }
             }
 
@@ -377,14 +378,14 @@ Singleton {
                     "busctl", "--user", "call",
                     "org.freedesktop.DBus", "/org/freedesktop/DBus",
                     "org.freedesktop.DBus", "GetConnectionUnixProcessID",
-                    "s", playerDbusName
+                    "s", playerDelegate.playerDbusName
                 ]
 
                 stdout: StdioCollector {
                     onStreamFinished: {
                         const match = text.match(/^u\s+(\d+)/)
                         if (match)
-                            root.rememberOwnerPid(playerDbusName, Number(match[1]))
+                            root.rememberOwnerPid(playerDelegate.playerDbusName, Number(match[1]))
                     }
                 }
             }
@@ -402,12 +403,12 @@ Singleton {
                     const completedArtUrl = targetFile
                     if (exitCode === 0) {
                         root.rememberCoverArt(completedArtUrl)
-                    } else if (completedArtUrl === playerArtUrl) {
+                    } else if (completedArtUrl === playerDelegate.playerArtUrl) {
                         console.warn(`[MprisController] Failed to download cover art: ${completedArtUrl}`)
                     }
 
-                    if (completedArtUrl !== playerArtUrl && playerArtUrl.length > 0)
-                        Qt.callLater(downloadCurrentArt)
+                    if (completedArtUrl !== playerDelegate.playerArtUrl && playerDelegate.playerArtUrl.length > 0)
+                        Qt.callLater(playerDelegate.downloadCurrentArt)
                 }
             }
 

@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.Common.Functions
@@ -8,11 +9,11 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 Scope {
     id: root
-    property var focusedScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name)
+    property var focusedScreen: Quickshell.screens.find(s => s.name === HyprlandApi.Hyprland.focusedMonitor?.name)
 
     Loader {
         id: sessionLoader
@@ -94,7 +95,7 @@ Scope {
                             focus: sessionRoot.visible
                             buttonIcon: "lock"
                             buttonText: qsTr("Lock")
-                            onClicked:  { Hyprland.dispatch("hl.dsp.exec_cmd([[loginctl lock-session]])"); sessionRoot.hide() }
+                            onClicked:  { HyprlandApi.Hyprland.dispatch("hl.dsp.exec_cmd([[loginctl lock-session]])"); sessionRoot.hide() }
                             onFocusChanged: { if (focus) sessionRoot.subtitle = buttonText }
                             KeyNavigation.right: sessionSuspend
                             KeyNavigation.down: sessionShutdown
@@ -103,7 +104,7 @@ Scope {
                             id: sessionSuspend
                             buttonIcon: "dark_mode"
                             buttonText: qsTr("Suspend")
-                            onClicked:  { Hyprland.dispatch("hl.dsp.exec_cmd([[systemctl suspend || loginctl suspend]])"); sessionRoot.hide() }
+                            onClicked:  { HyprlandApi.Hyprland.dispatch("hl.dsp.exec_cmd([[systemctl suspend || loginctl suspend]])"); sessionRoot.hide() }
                             onFocusChanged: { if (focus) sessionRoot.subtitle = buttonText }
                             KeyNavigation.left: sessionLock
                             KeyNavigation.right: sessionLogout
@@ -113,7 +114,7 @@ Scope {
                             id: sessionLogout
                             buttonIcon: "logout"
                             buttonText: qsTr("Logout")
-                            onClicked: { Hyprland.dispatch("hl.dsp.exit()"); sessionRoot.hide() }
+                            onClicked: { HyprlandApi.Hyprland.dispatch("hl.dsp.exit()"); sessionRoot.hide() }
                             onFocusChanged: { if (focus) sessionRoot.subtitle = buttonText }
                             KeyNavigation.left: sessionSuspend
                             KeyNavigation.right: sessionTaskManager
@@ -205,7 +206,7 @@ Scope {
         }
     }
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "sessionToggle"
         description: qsTr("Toggles session screen on press")
 
@@ -214,7 +215,7 @@ Scope {
         }
     }
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "sessionOpen"
         description: qsTr("Opens session screen on press")
 

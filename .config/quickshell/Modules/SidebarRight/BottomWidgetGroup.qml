@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -17,8 +19,8 @@ Rectangle {
     property int selectedTab: 0
     property bool collapsed: PersistentStates.sidebar.bottomGroup.collapsed
     property var tabs: [
-        {"type": "calendar", "name": "Calendar", "icon": "calendar_month", "widget": calendarWidget},
-        {"type": "notes", "name": "Notes", "icon": "note", "widget": notesWidget}
+        {"name": "Calendar", "icon": "calendar_month", "widget": calendarWidget},
+        {"name": "Notes", "icon": "note", "widget": notesWidget}
     ]
 
     Behavior on implicitHeight {
@@ -45,7 +47,7 @@ Rectangle {
         interval: Appearance.animation.elementMove.duration / 2
         repeat: false
         onTriggered: {
-            if(collapsed) collapsedBottomWidgetGroupRow.opacity = 1
+            if(root.collapsed) collapsedBottomWidgetGroupRow.opacity = 1
             else bottomWidgetGroupRow.opacity = 1
         }
     }
@@ -65,7 +67,7 @@ Rectangle {
     // The thing when collapsed
     RowLayout {
         id: collapsedBottomWidgetGroupRow
-        opacity: collapsed ? 1 : 0
+        opacity: root.collapsed ? 1 : 0
         visible: opacity > 0
         Behavior on opacity {
             NumberAnimation {
@@ -107,7 +109,7 @@ Rectangle {
     RowLayout {
         id: bottomWidgetGroupRow
 
-        opacity: collapsed ? 0 : 1
+        opacity: root.collapsed ? 0 : 1
         visible: opacity > 0
         Behavior on opacity {
             NumberAnimation {
@@ -140,6 +142,9 @@ Rectangle {
                 Repeater {
                     model: root.tabs
                     NavigationRailButton {
+                        required property int index
+                        required property var modelData
+
                         showToggledHighlight: false
                         toggled: root.selectedTab == index
                         buttonText: modelData.name
@@ -194,24 +199,25 @@ Rectangle {
             }
 
             Repeater {
-                model: tabs
+                model: root.tabs
                 Item { // TODO: make behavior on y also act for the item that's switched to
                     id: tabItem
-                    property int tabIndex: index
-                    property string tabType: modelData.type
+                    required property int index
+                    required property var modelData
+
                     property int animDistance: 5
                     property alias tabLoader: contentLoader
                     // Opacity: show up only when being animated to
-                    opacity: (tabStack.currentIndex === tabItem.tabIndex && tabStack.realIndex === tabItem.tabIndex) ? 1 : 0
+                    opacity: (tabStack.currentIndex === tabItem.index && tabStack.realIndex === tabItem.index) ? 1 : 0
                     // Y: starts animating when user selects a different tab
-                    y: (tabStack.realIndex === tabItem.tabIndex) ? 0 : (tabStack.realIndex < tabItem.tabIndex) ? animDistance : -animDistance
+                    y: (tabStack.realIndex === tabItem.index) ? 0 : (tabStack.realIndex < tabItem.index) ? animDistance : -animDistance
                     Behavior on opacity { NumberAnimation { duration: tabStack.animationDuration / 2; easing.type: Easing.OutCubic } }
                     Behavior on y { NumberAnimation { duration: tabStack.animationDuration; easing.type: Easing.OutExpo } }
                     Loader {
                         id: contentLoader
                         anchors.fill: parent
-                        sourceComponent: modelData.widget
-                        focus: root.selectedTab === tabItem.tabIndex
+                        sourceComponent: tabItem.modelData.widget
+                        focus: root.selectedTab === tabItem.index
                     }
                 }
             }

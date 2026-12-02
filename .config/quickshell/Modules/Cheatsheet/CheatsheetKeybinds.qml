@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -94,6 +95,7 @@ Item {
                             model: root.flattenBinds(section.modelData.binds)
 
                             delegate: Loader {
+                                id: bindingLoader
                                 required property var modelData
                                 sourceComponent: modelData.isKeys ? keysRow : labelText
 
@@ -102,21 +104,21 @@ Item {
                                     RowLayout {
                                         spacing: 4
                                         Repeater {
-                                            model: modelData.bind.mods
+                                            model: bindingLoader.modelData.bind.mods
                                             delegate: KeyboardKey {
                                                 required property var modelData
                                                 key: root.pretty(modelData)
                                             }
                                         }
                                         StyledText {
-                                            visible: modelData.bind.mods.length > 0
-                                                && !root.keyBlacklist.includes(modelData.bind.key)
+                                            visible: bindingLoader.modelData.bind.mods.length > 0
+                                                && !root.keyBlacklist.includes(bindingLoader.modelData.bind.key)
                                             Layout.alignment: Qt.AlignVCenter
                                             text: "+"
                                         }
                                         KeyboardKey {
-                                            visible: !root.keyBlacklist.includes(modelData.bind.key)
-                                            key: root.pretty(modelData.bind.key)
+                                            visible: !root.keyBlacklist.includes(bindingLoader.modelData.bind.key)
+                                            key: root.pretty(bindingLoader.modelData.bind.key)
                                             color: Appearance.colors.colOnLayer0
                                         }
                                     }
@@ -128,7 +130,7 @@ Item {
                                         leftPadding: 8
                                         rightPadding: 8
                                         font.pixelSize: Appearance.font.pixelSize.smaller
-                                        text: modelData.bind.label
+                                        text: bindingLoader.modelData.bind.label
                                     }
                                 }
                             }

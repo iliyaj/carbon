@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.Common.Functions
@@ -24,7 +26,7 @@ TabButton {
     PointingHandInteraction {}
 
     component RippleAnim: NumberAnimation {
-        duration: rippleDuration
+        duration: root.rippleDuration
         easing.type: Appearance.animation.elementMoveEnter.type
         easing.bezierCurve: Appearance.animationCurves.standardDecel
     }
@@ -130,8 +132,8 @@ TabButton {
 
             Loader {
                 id: iconLoader
-                active: buttonIcon?.length > 0
-                sourceComponent: buttonIcon?.length > 0 ? materialSymbolComponent : null
+                active: root.buttonIcon.length > 0
+                sourceComponent: root.buttonIcon.length > 0 ? materialSymbolComponent : null
                 Layout.rightMargin: 5
             }
 
@@ -139,10 +141,10 @@ TabButton {
                 id: materialSymbolComponent
                 MaterialSymbol {
                     verticalAlignment: Text.AlignVCenter
-                    text: buttonIcon
+                    text: root.buttonIcon
                     iconSize: Appearance.font.pixelSize.huge
-                    fill: selected ? 1 : 0
-                    color: selected ? Appearance.colors.colPrimary : Appearance.colors.colOnLayer1
+                    fill: root.selected ? 1 : 0
+                    color: root.selected ? Appearance.colors.colPrimary : Appearance.colors.colOnLayer1
                     Behavior on color {
                         animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
                     }
@@ -152,8 +154,8 @@ TabButton {
                 id: buttonTextWidget
                 verticalAlignment: Text.AlignVCenter
                 font.pixelSize: Appearance.font.pixelSize.small
-                color: selected ? Appearance.colors.colPrimary : Appearance.colors.colOnLayer1
-                text: buttonText
+                color: root.selected ? Appearance.colors.colPrimary : Appearance.colors.colOnLayer1
+                text: root.buttonText
                 Behavior on color {
                     animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
                 }

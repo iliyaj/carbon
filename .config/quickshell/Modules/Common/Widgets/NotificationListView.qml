@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -18,7 +20,6 @@ StyledListView { // Scrollable window
         values: root.popup ? Notifications.popupGroupKeys : Notifications.appNameList
     }
     delegate: NotificationGroup {
-        required property int index
         required property var modelData
         popup: root.popup
         width: ListView.view.width

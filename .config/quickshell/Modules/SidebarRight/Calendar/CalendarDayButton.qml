@@ -21,11 +21,11 @@ RippleButton {
 
     contentItem: StyledText {
         anchors.fill: parent
-        text: day
+        text: button.day
         horizontalAlignment: Text.AlignHCenter
-        font.weight: bold ? Font.DemiBold : Font.Normal
-        color: (isToday == 1) ? Appearance.m3colors.m3onPrimary :
-            (isToday == 0) ? Appearance.colors.colOnLayer1 :
+        font.weight: button.bold ? Font.DemiBold : Font.Normal
+        color: (button.isToday == 1) ? Appearance.m3colors.m3onPrimary :
+            (button.isToday == 0) ? Appearance.colors.colOnLayer1 :
             Appearance.colors.colOutlineVariant
 
         Behavior on color {

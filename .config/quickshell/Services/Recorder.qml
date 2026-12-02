@@ -1,9 +1,11 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Functions
 import qs.Modules.ScreenCapture
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Io
 
 Scope {
@@ -49,7 +51,7 @@ Scope {
         if (stopOrCancel())
             return
 
-        const monitor = Hyprland.focusedMonitor?.name ?? ""
+        const monitor = HyprlandApi.Hyprland.focusedMonitor?.name ?? ""
         if (monitor.length === 0) {
             notify("Recording cancelled", "Could not determine the active monitor")
             return
@@ -139,7 +141,7 @@ Scope {
         const recorderArguments = ["--pixel-format", useMov ? "yuv422p" : "yuv420p"]
         // Resolve on Linux can import DNxHR and MP3 directly from MOV.
         if (useMov) {
-            const frameRate = Math.round(Number(Hyprland.focusedMonitor?.lastIpcObject.refreshRate ?? 0))
+            const frameRate = Math.round(Number(HyprlandApi.Hyprland.focusedMonitor?.lastIpcObject.refreshRate ?? 0))
             if (!Number.isFinite(frameRate) || frameRate <= 0) {
                 notify("Recording cancelled", "Could not determine the monitor refresh rate")
                 return
@@ -201,7 +203,7 @@ Scope {
                 { text: qsTr("MOV · DaVinci Resolve"), value: "mov" }
             ]
             dimensionStep: 2
-            screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
+            screen: Quickshell.screens.find(s => s.name === HyprlandApi.Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
             onCancelled: regionChooser.active = false
             onAccepted: geometry => {
                 const format = outputFormat

@@ -61,11 +61,11 @@ RippleButton {
         color: button.colText
         horizontalAlignment: Text.AlignHCenter
         iconSize: 45
-        text: buttonIcon
+        text: button.buttonIcon
     }
 
     StyledToolTip {
-        content: buttonText
+        content: button.buttonText
     }
 
 }

@@ -45,7 +45,7 @@ Singleton {
 
     FileView {
         id: firstRunFileView
-        path: Qt.resolvedUrl(firstRunFilePath)
+        path: Qt.resolvedUrl(root.firstRunFilePath)
         onLoadFailed: (error) => {
             if (error == FileViewError.FileNotFound) {
                 firstRunFileView.setText(root.firstRunFileContent)

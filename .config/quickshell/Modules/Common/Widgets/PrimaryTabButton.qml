@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.Common.Functions
@@ -26,7 +28,7 @@ TabButton {
     property color colInactive: Appearance?.colors.colOnLayer1 ?? "#45464F"
 
     component RippleAnim: NumberAnimation {
-        duration: rippleDuration
+        duration: button.rippleDuration
         easing.type: Appearance?.animation.elementMoveEnter.type
         easing.bezierCurve: Appearance?.animationCurves.standardDecel
     }
@@ -146,12 +148,12 @@ TabButton {
             anchors.centerIn: parent
             spacing: 0
             MaterialSymbol {
-                visible: buttonIcon?.length > 0
+                visible: button.buttonIcon.length > 0
                 Layout.alignment: Qt.AlignHCenter
                 horizontalAlignment: Text.AlignHCenter
-                text: buttonIcon
+                text: button.buttonIcon
                 iconSize: Appearance?.font.pixelSize.hugeass ?? 25
-                color: selected ? button.colActive : button.colInactive
+                color: button.selected ? button.colActive : button.colInactive
                 Behavior on color {
                     animation: Appearance?.animation.elementMoveFast.colorAnimation.createObject(this)
                 }
@@ -161,8 +163,8 @@ TabButton {
                 Layout.alignment: Qt.AlignHCenter
                 horizontalAlignment: Text.AlignHCenter
                 font.pixelSize: Appearance?.font.pixelSize.small
-                color: selected ? button.colActive : button.colInactive
-                text: buttonText
+                color: button.selected ? button.colActive : button.colInactive
+                text: button.buttonText
                 Behavior on color {
                     animation: Appearance?.animation.elementMoveFast.colorAnimation.createObject(this)
                 }

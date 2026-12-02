@@ -6,7 +6,7 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import QtQuick
 
 /**
@@ -27,14 +27,14 @@ Singleton {
     }
 
     function increaseBrightness(): void {
-        const focusedName = Hyprland.focusedMonitor.name;
+        const focusedName = HyprlandApi.Hyprland.focusedMonitor.name;
         const monitor = monitors.find(m => focusedName === m.screen.name);
         if (monitor)
             monitor.setBrightness(monitor.brightness + 0.05);
     }
 
     function decreaseBrightness(): void {
-        const focusedName = Hyprland.focusedMonitor.name;
+        const focusedName = HyprlandApi.Hyprland.focusedMonitor.name;
         const monitor = monitors.find(m => focusedName === m.screen.name);
         if (monitor)
             monitor.setBrightness(monitor.brightness - 0.05);
@@ -138,13 +138,13 @@ Singleton {
         }
     }
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "brightnessIncrease"
         description: qsTr("Increase brightness")
         onPressed: root.increaseBrightness()
     }
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "brightnessDecrease"
         description: qsTr("Decrease brightness")
         onPressed: root.decreaseBrightness()

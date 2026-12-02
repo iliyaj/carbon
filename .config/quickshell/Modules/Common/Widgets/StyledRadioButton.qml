@@ -29,18 +29,18 @@ RadioButton {
             implicitWidth: 20
             implicitHeight: 20
             radius: Appearance?.rounding.full
-            border.color: checked ? root.activeColor : root.inactiveColor
+            border.color: root.checked ? root.activeColor : root.inactiveColor
             border.width: 2
             color: "transparent"
 
             // Checked indicator
             Rectangle {
                 anchors.centerIn: parent
-                width: checked ? 10 : 4
-                height: checked ? 10 : 4
+                width: root.checked ? 10 : 4
+                height: root.checked ? 10 : 4
                 radius: Appearance?.rounding.full
                 color: Appearance?.colors.colPrimary
-                opacity: checked ? 1 : 0
+                opacity: root.checked ? 1 : 0
 
                 Behavior on opacity {
                     animation: Appearance?.animation.elementMoveFast.numberAnimation.createObject(this)

@@ -19,14 +19,14 @@ RippleButton {
     buttonRadius: Appearance.rounding.small
 
     contentItem: StyledText {
-        text: buttonText
+        text: button.buttonText
         horizontalAlignment: Text.AlignHCenter
         font.pixelSize: Appearance.font.pixelSize.larger
         color: Appearance.colors.colOnLayer1
     }
 
     StyledToolTip {
-        content: tooltipText
-        extraVisibleCondition: tooltipText.length > 0
+        content: button.tooltipText
+        extraVisibleCondition: button.tooltipText.length > 0
     }
 }

@@ -29,12 +29,12 @@ GroupButton {
             anchors.centerIn: parent
             spacing: 5
             MaterialSymbol {
-                text: buttonIcon
+                text: button.buttonIcon
                 iconSize: Appearance.font.pixelSize.large
                 color: button.colText
             }
             StyledText {
-                text: buttonText
+                text: button.buttonText
                 font.pixelSize: Appearance.font.pixelSize.small
                 color: button.colText
             }

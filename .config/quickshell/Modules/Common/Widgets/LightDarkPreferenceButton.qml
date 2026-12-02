@@ -117,7 +117,7 @@ GroupButton {
             }
             StyledText {
                 Layout.fillWidth: true
-                text: dark ? "Dark" : "Light"
+                text: lightDarkButtonRoot.dark ? "Dark" : "Light"
                 color: lightDarkButtonRoot.toggled ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer2
                 horizontalAlignment: Text.AlignHCenter
             }

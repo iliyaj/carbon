@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -9,16 +11,16 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 Item {
     id: root
     required property var panelWindow
-    readonly property HyprlandMonitor monitor: Hyprland.monitorFor(panelWindow.screen)
+    readonly property HyprlandApi.HyprlandMonitor monitor: HyprlandApi.Hyprland.monitorFor(panelWindow.screen)
     readonly property var toplevels: ToplevelManager.toplevels
     readonly property int workspacesShown: ConfigOptions.overview.rows * ConfigOptions.overview.columns
     readonly property int workspaceGroup: Math.floor((monitor.activeWorkspace?.id - 1) / workspacesShown)
-    property bool monitorIsFocused: (Hyprland.focusedMonitor?.id == monitor.id)
+    property bool monitorIsFocused: (HyprlandApi.Hyprland.focusedMonitor?.id == monitor.id)
     property var windows: HyprlandData.windowList
     property var windowByAddress: HyprlandData.windowByAddress
     property var windowAddresses: HyprlandData.addresses
@@ -68,20 +70,20 @@ Item {
 
             z: root.workspaceZ
             anchors.centerIn: parent
-            spacing: workspaceSpacing
+            spacing: root.workspaceSpacing
             Repeater {
                 model: ConfigOptions.overview.rows
                 delegate: RowLayout {
                     id: row
-                    property int rowIndex: index
-                    spacing: workspaceSpacing
+                    required property int index
+                    spacing: root.workspaceSpacing
 
                     Repeater { // Workspace repeater
                         model: ConfigOptions.overview.columns
-                        Rectangle { // Workspace
+                        delegate: Rectangle { // Workspace
                             id: workspace
-                            property int colIndex: index
-                            property int workspaceValue: root.workspaceGroup * workspacesShown + rowIndex * ConfigOptions.overview.columns + colIndex + 1
+                            required property int index
+                            property int workspaceValue: root.workspaceGroup * root.workspacesShown + row.index * ConfigOptions.overview.columns + index + 1
                             property color defaultWorkspaceColor: Appearance.colors.colLayer1 // TODO: reconsider this color for a cleaner look
                             property color hoveredWorkspaceColor: ColorUtils.mix(defaultWorkspaceColor, Appearance.colors.colLayer1Hover, 0.1)
                             property color hoveredBorderColor: Appearance.colors.colLayer2Hover
@@ -96,7 +98,7 @@ Item {
 
                             StyledText {
                                 anchors.centerIn: parent
-                                text: workspaceValue
+                                text: workspace.workspaceValue
                                 font.pixelSize: root.workspaceNumberSize * root.scale
                                 font.weight: Font.DemiBold
                                 color: ColorUtils.transparentize(Appearance.colors.colOnLayer1, 0.8)
@@ -111,7 +113,7 @@ Item {
                                 onClicked: {
                                     if (root.draggingTargetWorkspace === -1) {
                                         GlobalStates.overviewOpen = false
-                                        Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspaceValue} })`)
+                                        HyprlandApi.Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspace.workspaceValue} })`)
                                     }
                                 }
                             }
@@ -119,13 +121,13 @@ Item {
                             DropArea {
                                 anchors.fill: parent
                                 onEntered: {
-                                    root.draggingTargetWorkspace = workspaceValue
+                                    root.draggingTargetWorkspace = workspace.workspaceValue
                                     if (root.draggingFromWorkspace == root.draggingTargetWorkspace) return;
-                                    hoveredWhileDragging = true
+                                    workspace.hoveredWhileDragging = true
                                 }
                                 onExited: {
-                                    hoveredWhileDragging = false
-                                    if (root.draggingTargetWorkspace == workspaceValue) root.draggingTargetWorkspace = -1
+                                    workspace.hoveredWhileDragging = false
+                                    if (root.draggingTargetWorkspace == workspace.workspaceValue) root.draggingTargetWorkspace = -1
                                 }
                             }
 
@@ -146,7 +148,7 @@ Item {
                     values: {
                         // console.log(JSON.stringify(ToplevelManager.toplevels.values.map(t => t), null, 2))
                         return ToplevelManager.toplevels.values.filter((toplevel) => {
-                            const address = `0x${toplevel.HyprlandToplevel.address}`
+                            const address = `0x${toplevel.HyprlandApi.HyprlandToplevel.address}`
                             // console.log(`Checking window with address: ${address}`)
                             var win = windowByAddress[address]
                             return (root.workspaceGroup * root.workspacesShown < win?.workspace?.id && win?.workspace?.id <= (root.workspaceGroup + 1) * root.workspacesShown)
@@ -156,7 +158,7 @@ Item {
                 delegate: OverviewWindow {
                     id: window
                     required property var modelData
-                    property var address: `0x${modelData.HyprlandToplevel.address}`
+                    property var address: `0x${modelData.HyprlandApi.HyprlandToplevel.address}`
                     windowData: windowByAddress[address]
                     toplevel: modelData
                     monitorData: root.monitorData
@@ -211,7 +213,7 @@ Item {
                             window.Drag.active = false
                             root.draggingFromWorkspace = -1
                             if (targetWorkspace !== -1 && targetWorkspace !== windowData?.workspace.id) {
-                                Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${targetWorkspace}, follow = false, window = ${LuaUtils.stringLiteral(`address:${window.windowData?.address}`)} })`)
+                                HyprlandApi.Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${targetWorkspace}, follow = false, window = ${LuaUtils.stringLiteral(`address:${window.windowData?.address}`)} })`)
                                 updateWindowPosition.restart()
                             }
                             else {
@@ -224,10 +226,10 @@ Item {
 
                             if (event.button === Qt.LeftButton) {
                                 GlobalStates.overviewOpen = false
-                                Hyprland.dispatch(`hl.dsp.focus({ window = ${LuaUtils.stringLiteral(`address:${windowData.address}`)} })`)
+                                HyprlandApi.Hyprland.dispatch(`hl.dsp.focus({ window = ${LuaUtils.stringLiteral(`address:${windowData.address}`)} })`)
                                 event.accepted = true
                             } else if (event.button === Qt.MiddleButton) {
-                                Hyprland.dispatch(`hl.dsp.window.close({ window = ${LuaUtils.stringLiteral(`address:${windowData.address}`)} })`)
+                                HyprlandApi.Hyprland.dispatch(`hl.dsp.window.close({ window = ${LuaUtils.stringLiteral(`address:${windowData.address}`)} })`)
                                 event.accepted = true
                             }
                         }

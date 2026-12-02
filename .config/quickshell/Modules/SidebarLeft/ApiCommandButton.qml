@@ -24,7 +24,7 @@ GroupButton {
 
     contentItem: StyledText {
         horizontalAlignment: Text.AlignHCenter
-        text: buttonText
+        text: button.buttonText
         color: Appearance.m3colors.m3onSurface
     }
 }

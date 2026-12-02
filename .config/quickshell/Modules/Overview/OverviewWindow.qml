@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -75,8 +77,8 @@ Item { // Window
         Rectangle {
             anchors.fill: parent
             radius: Appearance.rounding.windowRounding * root.scale
-            color: pressed ? ColorUtils.transparentize(Appearance.colors.colLayer2Active, 0.5) :
-                hovered ? ColorUtils.transparentize(Appearance.colors.colLayer2Hover, 0.7) :
+            color: root.pressed ? ColorUtils.transparentize(Appearance.colors.colLayer2Active, 0.5) :
+                root.hovered ? ColorUtils.transparentize(Appearance.colors.colLayer2Hover, 0.7) :
                 ColorUtils.transparentize(Appearance.colors.colLayer2)
             border.color : ColorUtils.transparentize(Appearance.m3colors.m3outline, 0.7)
             border.width : 1
@@ -90,7 +92,7 @@ Item { // Window
 
             Image {
                 id: windowIcon
-                property var iconSize: Math.min(targetWindowWidth, targetWindowHeight) * (root.compactMode ? root.iconToWindowRatioCompact : root.iconToWindowRatio)
+                property var iconSize: Math.min(root.targetWindowWidth, root.targetWindowHeight) * (root.compactMode ? root.iconToWindowRatioCompact : root.iconToWindowRatio)
                 // mipmap: true
                 Layout.alignment: Qt.AlignHCenter
                 source: root.iconPath

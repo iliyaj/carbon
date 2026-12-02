@@ -51,7 +51,7 @@ TabButton {
             anchors.bottom: itemIconBackground.bottom
             implicitWidth: root.visualWidth
             radius: root.expanded ? Appearance.rounding.small : Appearance.rounding.normal
-            color: toggled ?
+            color: root.toggled ?
                 root.showToggledHighlight ?
                     (root.down ? Appearance.colors.colSecondaryContainerActive : root.hovered ? Appearance.colors.colSecondaryContainerHover : Appearance.colors.colSecondaryContainer)
                     : ColorUtils.transparentize(Appearance.colors.colSecondaryContainer) :
@@ -99,10 +99,10 @@ TabButton {
                 id: navRailButtonIcon
                 anchors.centerIn: parent
                 iconSize: 24
-                fill: toggled ? 1 : 0
-                font.weight: (toggled || root.hovered) ? Font.DemiBold : Font.Normal
-                text: buttonIcon
-                color: toggled ? Appearance.m3colors.m3onSecondaryContainer : Appearance.colors.colOnLayer1
+                fill: root.toggled ? 1 : 0
+                font.weight: (root.toggled || root.hovered) ? Font.DemiBold : Font.Normal
+                text: root.buttonIcon
+                color: root.toggled ? Appearance.m3colors.m3onSecondaryContainer : Appearance.colors.colOnLayer1
 
                 Behavior on color {
                     animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
@@ -137,7 +137,7 @@ TabButton {
                     easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
                 }
             }
-            text: buttonText
+            text: root.buttonText
             font.pixelSize: 14
             color: Appearance.colors.colOnLayer1
         }

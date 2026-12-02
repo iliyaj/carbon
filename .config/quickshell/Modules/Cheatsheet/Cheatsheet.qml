@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -50,7 +51,7 @@ Scope { // Scope
                 windows: [ cheatsheetRoot ]
                 active: cheatsheetRoot.visible
                 onCleared: () => {
-                    if (!active) cheatsheetRoot.hide()
+                    if (!grab.active) cheatsheetRoot.hide()
                 }
             }
 

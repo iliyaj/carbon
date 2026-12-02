@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Services
 import qs.Modules.Common.Functions
@@ -13,10 +15,6 @@ Scope {
     readonly property var players: MprisController.players
     readonly property real osdWidth: Appearance.sizes.osdWidth
     readonly property real widgetWidth: Appearance.sizes.mediaControlsWidth
-    readonly property real widgetHeight: Appearance.sizes.mediaControlsHeight
-    property real contentPadding: 13
-    property real popupRounding: Appearance.rounding.screenRounding - Appearance.sizes.elevationMargin + 1
-    property real artRounding: Appearance.rounding.verysmall
     property list<real> visualizerPoints: []
 
     function setOpen(open: bool): void {
@@ -69,7 +67,7 @@ Scope {
             visible: true
 
             exclusiveZone: 0
-            implicitWidth: mediaControlsRoot.screen.width - osdWidth - widgetWidth
+            implicitWidth: mediaControlsRoot.screen.width - root.osdWidth - root.widgetWidth
             implicitHeight: playerListView.retainedHeight
             color: "transparent"
             WlrLayershell.namespace: "quickshell:mediaControls"
@@ -95,10 +93,10 @@ Scope {
                 property real retainedHeight: 0
 
                 x: mediaControlsRoot.screen.width / 2
-                    - osdWidth / 2
-                    - widgetWidth
+                    - root.osdWidth / 2
+                    - root.widgetWidth
                     + Appearance.sizes.elevationMargin
-                width: widgetWidth
+                width: root.widgetWidth
                 height: retainedHeight
                 interactive: false
                 clip: false

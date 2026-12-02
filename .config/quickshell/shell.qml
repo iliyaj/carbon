@@ -32,6 +32,8 @@ import "./Services/"
 
 // Enable or disable modules here. 
 ShellRoot {
+    id: root
+
     property bool enableBar: ConfigOptions.bar.enable
     property bool enableBackgroundWidgets: true
     property bool enableCheatsheet: true
@@ -84,7 +86,7 @@ ShellRoot {
 
     Connections {
         target: PersistentStateManager
-        function onAllowWritebackChanged(): void { initializeNightLight() }
+        function onAllowWritebackChanged(): void { root.initializeNightLight() }
     }
 
     Autolock {
@@ -93,28 +95,28 @@ ShellRoot {
 
     Recorder {}
 
-    LazyLoader { active: enableBar; component: Bar {} }
+    LazyLoader { active: root.enableBar; component: Bar {} }
     LazyLoader {
-        active: !enableBar
+        active: !root.enableBar
             || (!ConfigOptions.bar.modules.showLeftSidebarButton
                 && !ConfigOptions.bar.modules.showRightSidebarButton)
         component: BarSettingsRecovery {}
     }
-    LazyLoader { active: enableBackgroundWidgets && ConfigOptions.background.showClock; component: BackgroundWidgets {} }
-    LazyLoader { active: enableCheatsheet; component: Cheatsheet {} }
-    LazyLoader { active: enableClickVisualizer && ConfigOptions.accessibility.showMouseClicks; component: ClickVisualizer {} }
-    LazyLoader { active: enableDock; component: Dock {} }
-    LazyLoader { active: enableMediaControls; component: MediaControls {} }
-    LazyLoader { active: enableNotificationPopup; component: NotificationPopup {} }
-    LazyLoader { active: enableOnScreenDisplayBrightness; component: OnScreenDisplayBrightness {} }
-    LazyLoader { active: enableOnScreenDisplayVolume; component: OnScreenDisplayVolume {} }
-    LazyLoader { active: enableOnScreenKeyboard; component: OnScreenKeyboard {} }
-    LazyLoader { active: enableOverview; component: Overview {} }
-    LazyLoader { active: enableReloadPopup; component: ReloadPopup {} }
-    LazyLoader { active: enableScreenCorners; component: ScreenCorners {} }
-    LazyLoader { active: enableSession; component: Session {} }
-    LazyLoader { active: enableSidebarLeft; component: SidebarLeft {} }
-    LazyLoader { active: enableSidebarRight; component: SidebarRight {} }
+    LazyLoader { active: root.enableBackgroundWidgets && ConfigOptions.background.showClock; component: BackgroundWidgets {} }
+    LazyLoader { active: root.enableCheatsheet; component: Cheatsheet {} }
+    LazyLoader { active: root.enableClickVisualizer && ConfigOptions.accessibility.showMouseClicks; component: ClickVisualizer {} }
+    LazyLoader { active: root.enableDock; component: Dock {} }
+    LazyLoader { active: root.enableMediaControls; component: MediaControls {} }
+    LazyLoader { active: root.enableNotificationPopup; component: NotificationPopup {} }
+    LazyLoader { active: root.enableOnScreenDisplayBrightness; component: OnScreenDisplayBrightness {} }
+    LazyLoader { active: root.enableOnScreenDisplayVolume; component: OnScreenDisplayVolume {} }
+    LazyLoader { active: root.enableOnScreenKeyboard; component: OnScreenKeyboard {} }
+    LazyLoader { active: root.enableOverview; component: Overview {} }
+    LazyLoader { active: root.enableReloadPopup; component: ReloadPopup {} }
+    LazyLoader { active: root.enableScreenCorners; component: ScreenCorners {} }
+    LazyLoader { active: root.enableSession; component: Session {} }
+    LazyLoader { active: root.enableSidebarLeft; component: SidebarLeft {} }
+    LazyLoader { active: root.enableSidebarRight; component: SidebarRight {} }
 
     AppImageInstaller {}
 }

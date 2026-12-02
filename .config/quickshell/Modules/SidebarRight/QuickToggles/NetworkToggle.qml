@@ -6,7 +6,7 @@ import "../"
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 QuickToggleButton {
     toggled: Network.networkName.length > 0 && Network.networkName != "lo"
@@ -16,7 +16,7 @@ QuickToggleButton {
     }
     altAction: () => {
         Quickshell.execDetached(["bash", "-c", `${Network.ethernet ? ConfigOptions.apps.networkEthernet : ConfigOptions.apps.network}`])
-        Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
+        HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
     }
     Process {
         id: toggleNetwork

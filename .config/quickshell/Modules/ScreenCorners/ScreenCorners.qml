@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -16,19 +17,22 @@ Scope {
         model: Quickshell.screens
 
         PanelWindow {
+            id: cornerWindow
             visible: !GlobalStates.gameMode
                 && (ConfigOptions.appearance.fakeScreenRounding === 1
                     || (ConfigOptions.appearance.fakeScreenRounding === 2
-                        && !activeWindow?.fullscreen))
+                        && !screenCorners.activeWindow?.fullscreen))
 
-            property var modelData
+            required property var modelData
 
             screen: modelData
             exclusionMode: ExclusionMode.Ignore
             mask: Region {
                 item: null
             }
-            HyprlandWindow.visibleMask: Region {
+            // The public Hyprland import re-exports this attached type, which qmllint cannot resolve.
+            HyprlandWindow.visibleMask: cornerWindow.visibleCorners // qmllint disable unqualified
+            readonly property Region visibleCorners: Region {
                 Region {
                     item: topLeftCorner
                 }

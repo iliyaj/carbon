@@ -28,7 +28,7 @@ Singleton {
         running: true
         repeat: true
         onTriggered: {
-            update()
+            root.update()
             interval = root.updateInterval
         }
     }

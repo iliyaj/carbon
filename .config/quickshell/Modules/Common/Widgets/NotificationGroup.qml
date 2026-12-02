@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Services
 import qs.Modules.Common.Functions
@@ -18,6 +20,7 @@ import Quickshell.Services.Notifications
  */
 Item { // Notification group area
     id: root
+    required property int index
     property var notificationGroup
     // A removed ListView delegate outlives its model data during the exit transition.
     property var displayGroup: ({
@@ -47,7 +50,7 @@ Item { // Notification group area
     property var qmlParent: root.ListView.view
     property var parentDragIndex: qmlParent?.dragIndex ?? -1
     property var parentDragDistance: qmlParent?.dragDistance ?? 0
-    property var dragIndexDiff: Math.abs(parentDragIndex - (index ?? 0))
+    property var dragIndexDiff: Math.abs(parentDragIndex - root.index)
     property real xOffset: dragIndexDiff == 0 ? Math.max(0, parentDragDistance) :
         parentDragDistance > dragConfirmThreshold ? 0 :
         dragIndexDiff == 1 ? Math.max(0, parentDragDistance * 0.3) :
@@ -183,7 +186,7 @@ Item { // Notification group area
     DragManager { // Drag manager
         id: dragManager
         anchors.fill: parent
-        interactive: !expanded || notificationCount === 1
+        interactive: !root.expanded || root.notificationCount === 1
         automaticallyReset: false
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
 
@@ -216,7 +219,7 @@ Item { // Notification group area
 
     StyledRectangularShadow {
         target: background
-        visible: popup
+        visible: root.popup
     }
     Rectangle { // Background of the notification
         id: background
@@ -236,11 +239,11 @@ Item { // Notification group area
         }
 
         clip: true
-        implicitHeight: expanded ?
-            row.implicitHeight + padding * 2 :
+        implicitHeight: root.expanded ?
+            row.implicitHeight + root.padding * 2 :
             (root.multipleNotifications ?
-                Math.min(80, row.implicitHeight + padding * 2) :
-                row.implicitHeight + padding * 2)
+                Math.min(80, row.implicitHeight + root.padding * 2) :
+                row.implicitHeight + root.padding * 2)
 
         Behavior on implicitHeight {
             id: implicitHeightAnim
@@ -270,7 +273,7 @@ Item { // Notification group area
                 Layout.fillWidth: true
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignTop
-                spacing: expanded ? (root.multipleNotifications ?
+                spacing: root.expanded ? (root.multipleNotifications ?
                     (root.displayGroup.latestImage != "") ? 35 :
                     5 : 0) : 0
                 // spacing: 00
@@ -333,7 +336,7 @@ Item { // Notification group area
                     Layout.fillWidth: true
                     Layout.fillHeight: false
                     Layout.alignment: Qt.AlignTop
-                    spacing: expanded ? 5 : 3
+                    spacing: root.expanded ? 5 : 3
                     // clip: true
                     interactive: false
                     Behavior on spacing {
@@ -345,7 +348,6 @@ Item { // Notification group area
                         objectProp: "id"
                     }
                     delegate: NotificationItem {
-                        required property int index
                         required property var modelData
                         notificationObject: modelData
                         expanded: root.expanded

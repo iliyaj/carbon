@@ -25,22 +25,22 @@ Rectangle {
         id: keyFace
         anchors {
             fill: parent
-            topMargin: borderWidth
-            leftMargin: borderWidth
-            rightMargin: borderWidth
-            bottomMargin: extraBottomBorderWidth + borderWidth
+            topMargin: root.borderWidth
+            leftMargin: root.borderWidth
+            rightMargin: root.borderWidth
+            bottomMargin: root.extraBottomBorderWidth + root.borderWidth
         }
-        implicitWidth: keyText.implicitWidth + horizontalPadding * 2
-        implicitHeight: keyText.implicitHeight + verticalPadding * 2
-        color: keyColor
-        radius: borderRadius - borderWidth
+        implicitWidth: keyText.implicitWidth + root.horizontalPadding * 2
+        implicitHeight: keyText.implicitHeight + root.verticalPadding * 2
+        color: root.keyColor
+        radius: root.borderRadius - root.borderWidth
 
         StyledText {
             id: keyText
             anchors.centerIn: parent
             font.family: Appearance.font.family.monospace
             font.pixelSize: Appearance.font.pixelSize.smaller
-            text: key
+            text: root.key
         }
     }
 }

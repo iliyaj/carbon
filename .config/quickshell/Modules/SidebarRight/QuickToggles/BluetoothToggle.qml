@@ -6,7 +6,7 @@ import qs.Modules.Common.Functions
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 QuickToggleButton {
     toggled: Bluetooth.bluetoothEnabled
@@ -16,7 +16,7 @@ QuickToggleButton {
     }
     altAction: () => {
         Quickshell.execDetached(["bash", "-c", `${ConfigOptions.apps.bluetooth}`])
-        Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
+        HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
     }
     Process {
         id: toggleBluetooth

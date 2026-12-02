@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 /**
  * Keybinds for the cheatsheet, read straight from the compositor.
@@ -83,7 +83,7 @@ Singleton {
     }
 
     Connections {
-        target: Hyprland
+        target: HyprlandApi.Hyprland
 
         function onRawEvent(event) {
             if (event.name === "configreloaded")

@@ -22,7 +22,7 @@ RippleButton {
 
     contentItem: StyledText {
         horizontalAlignment: Text.AlignHCenter
-        text: buttonText
+        text: button.buttonText
         color: button.isCritical ? Appearance.m3colors.m3onSurfaceVariant : Appearance.m3colors.m3onSurface
     }
 }

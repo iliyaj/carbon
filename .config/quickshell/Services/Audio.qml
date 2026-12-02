@@ -18,42 +18,42 @@ Singleton {
     signal sinkProtectionTriggered(string reason);
 
     PwObjectTracker {
-        objects: [sink, source]
+        objects: [root.sink, root.source]
     }
 
     Connections { // Protection against sudden volume changes
-        target: sink?.audio ?? null
+        target: root.sink?.audio ?? null
         property bool lastReady: false
         property real lastVolume: 0
         function onVolumeChanged() {
             if (!ConfigOptions.audio.protection.enable) return;
-            if (!sink || !sink.ready || !sink.audio) return;
+            if (!root.sink || !root.sink.ready || !root.sink.audio) return;
 
             if (!lastReady) {
-                lastVolume = sink.audio.volume;
+                lastVolume = root.sink.audio.volume;
                 lastReady = true;
                 return;
             }
-            const newVolume = sink.audio.volume;
+            const newVolume = root.sink.audio.volume;
             const maxAllowedIncrease = ConfigOptions.audio.protection.maxAllowedIncrease / 100;
             const maxAllowed = ConfigOptions.audio.protection.maxAllowed / 100;
 
             if (newVolume - lastVolume > maxAllowedIncrease) {
-                if (sink.ready) {
-                    sink.audio.volume = lastVolume;
+                if (root.sink.ready) {
+                    root.sink.audio.volume = lastVolume;
                     root.sinkProtectionTriggered("Illegal increment");
                 }
             } else if (newVolume > maxAllowed) {
                 root.sinkProtectionTriggered("Exceeded max allowed");
                 // Clamp to the limit rather than reverting, so the limit itself is reachable
-                if (sink.ready) {
-                    sink.audio.volume = maxAllowed;
+                if (root.sink.ready) {
+                    root.sink.audio.volume = maxAllowed;
                 }
             }
-            if (sink.ready && (isNaN(sink.audio.volume) || sink.audio.volume === undefined || sink.audio.volume === null)) {
-                sink.audio.volume = 0;
+            if (root.sink.ready && (isNaN(root.sink.audio.volume) || root.sink.audio.volume === undefined || root.sink.audio.volume === null)) {
+                root.sink.audio.volume = 0;
             }
-            lastVolume = sink.audio.volume;
+            lastVolume = root.sink.audio.volume;
         }
 
     }

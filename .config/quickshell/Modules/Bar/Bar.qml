@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -8,7 +10,7 @@ import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Services.UPower
 
 Scope {
@@ -21,8 +23,8 @@ Scope {
     property bool showBarBackground: ConfigOptions.bar.showBackground
 
     component VerticalBarSeparator: Rectangle {
-        Layout.topMargin: barHeight / 3
-        Layout.bottomMargin: barHeight / 3
+        Layout.topMargin: bar.barHeight / 3
+        Layout.bottomMargin: bar.barHeight / 3
         Layout.fillHeight: true
         implicitWidth: 1
         color: Appearance.colors.colOutlineVariant
@@ -41,7 +43,7 @@ Scope {
             id: barRoot
             screen: modelData
 
-            property ShellScreen modelData
+            required property ShellScreen modelData
             property real useShortenedForm: (Appearance.sizes.barHellaShortenScreenWidthThreshold >= screen.width) ? 2 :
                 (Appearance.sizes.barShortenScreenWidthThreshold >= screen.width) ? 1 : 0
             readonly property int configuredCenterSideModuleWidth:
@@ -78,8 +80,8 @@ Scope {
 
             WlrLayershell.namespace: "quickshell:bar"
             // Constant across game mode; resizing the layer makes Hyprland replay the bar's slide
-            implicitHeight: barHeight + Appearance.rounding.screenRounding
-            exclusiveZone: showBarBackground ? barHeight : (barHeight - 4)
+            implicitHeight: bar.barHeight + Appearance.rounding.screenRounding
+            exclusiveZone: bar.showBarBackground ? bar.barHeight : (bar.barHeight - 4)
             mask: Region {
                 item: barContent
             }
@@ -100,13 +102,13 @@ Scope {
                     top: !ConfigOptions.bar.bottom ? parent.top : undefined
                     bottom: ConfigOptions.bar.bottom ? parent.bottom : undefined
                 }
-                color: showBarBackground ? Appearance.colors.colLayer0 : "transparent"
-                height: barHeight
+                color: bar.showBarBackground ? Appearance.colors.colLayer0 : "transparent"
+                height: bar.barHeight
 
                 MouseArea { // Left side
                     id: barLeftSideMouseArea
                     anchors.left: parent.left
-                    implicitHeight: barHeight
+                    implicitHeight: bar.barHeight
                     width: (barRoot.width - middleSection.width) / 2
                     property bool hovered: false
                     acceptedButtons: Qt.LeftButton
@@ -151,7 +153,7 @@ Scope {
                                 }
 
                                 onPressed: {
-                                    Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarLeftToggle]])")
+                                    HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarLeftToggle]])")
                                 }
 
                                 MaterialSymbol {
@@ -221,7 +223,7 @@ Scope {
 
                                 onPressed: (event) => {
                                     if (event.button === Qt.RightButton) {
-                                        Hyprland.dispatch("hl.dsp.global([[quickshell:overviewToggle]])")
+                                        HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:overviewToggle]])")
                                     }
                                 }
                             }
@@ -242,7 +244,7 @@ Scope {
                         Layout.fillHeight: true
 
                         onPressed: {
-                            Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightToggle]])")
+                            HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightToggle]])")
                         }
 
                         BarGroup {
@@ -274,7 +276,7 @@ Scope {
                     id: barRightSideMouseArea
 
                     anchors.right: parent.right
-                    implicitHeight: barHeight
+                    implicitHeight: bar.barHeight
                     width: (barRoot.width - middleSection.width) / 2
 
                     property bool hovered: false
@@ -322,7 +324,7 @@ Scope {
                                 }
 
                                 onPressed: {
-                                    Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightToggle]])")
+                                    HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightToggle]])")
                                 }
 
                                 MaterialSymbol {
@@ -374,14 +376,14 @@ Scope {
                     bottom: ConfigOptions.bar.bottom ? barContent.top : undefined
                 }
                 height: Appearance.rounding.screenRounding
-                visible: showBarBackground && !GlobalStates.gameMode
+                visible: bar.showBarBackground && !GlobalStates.gameMode
 
                 RoundCorner {
                     anchors.top: parent.top
                     anchors.left: parent.left
                     size: Appearance.rounding.screenRounding
                     corner: ConfigOptions.bar.bottom ? cornerEnum.bottomLeft : cornerEnum.topLeft
-                    color: showBarBackground ? Appearance.colors.colLayer0 : "transparent"
+                    color: bar.showBarBackground ? Appearance.colors.colLayer0 : "transparent"
                     opacity: 1.0 - Appearance.transparency
                 }
                 RoundCorner {
@@ -389,7 +391,7 @@ Scope {
                     anchors.right: parent.right
                     size: Appearance.rounding.screenRounding
                     corner: ConfigOptions.bar.bottom ? cornerEnum.bottomRight : cornerEnum.topRight
-                    color: showBarBackground ? Appearance.colors.colLayer0 : "transparent"
+                    color: bar.showBarBackground ? Appearance.colors.colLayer0 : "transparent"
                     opacity: 1.0 - Appearance.transparency
                 }
             }

@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -7,12 +8,12 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 Scope {
     id: root
     property bool showOsdValues: false
-    property var focusedScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name)
+    property var focusedScreen: Quickshell.screens.find(s => s.name === HyprlandApi.Hyprland.focusedMonitor?.name)
     // Derived from the volume rather than latched on the signal, so it clears as soon as you turn it down
     readonly property bool atVolumeLimit: ConfigOptions.audio.protection.enable
         && (Audio.sink?.audio.volume ?? 0) >= (ConfigOptions.audio.protection.maxAllowed / 100) - 0.001
@@ -33,7 +34,7 @@ Scope {
     Connections {
         target: Brightness
         function onBrightnessChanged() {
-            showOsdValues = false
+            root.showOsdValues = false
         }
     }
 
@@ -58,7 +59,7 @@ Scope {
 
     Loader {
         id: osdLoader
-        active: showOsdValues
+        active: root.showOsdValues
 
         sourceComponent: PanelWindow {
             id: osdRoot
@@ -136,14 +137,14 @@ Scope {
         }
 
         function hide() {
-            showOsdValues = false
+            root.showOsdValues = false
         }
 
         function toggle() {
-            showOsdValues = !showOsdValues
+            root.showOsdValues = !root.showOsdValues
         }
 	}
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "osdVolumeTrigger"
         description: qsTr("Triggers volume OSD on press")
 
@@ -151,7 +152,7 @@ Scope {
             root.triggerOsd()
         }
     }
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "osdVolumeHide"
         description: qsTr("Hides volume OSD on press")
 

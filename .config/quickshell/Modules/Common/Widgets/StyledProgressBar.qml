@@ -33,8 +33,8 @@ ProgressBar {
 
     background: Item {
         anchors.fill: parent
-        implicitHeight: valueBarHeight
-        implicitWidth: valueBarWidth
+        implicitHeight: root.valueBarHeight
+        implicitWidth: root.valueBarWidth
     }
 
     contentItem: Item {
@@ -113,7 +113,7 @@ ProgressBar {
 
         Rectangle { // Right remaining part fill
             anchors.right: parent.right
-            width: Math.max(0, (1 - root.visualPosition) * parent.width - valueBarGap)
+            width: Math.max(0, (1 - root.visualPosition) * parent.width - root.valueBarGap)
             height: parent.height
             radius: Appearance?.rounding.full ?? 9999
             color: root.trackColor
@@ -121,8 +121,8 @@ ProgressBar {
         Rectangle { // Stop point
             visible: root.showStopPoint
             anchors.right: parent.right
-            width: valueBarGap
-            height: valueBarGap
+            width: root.valueBarGap
+            height: root.valueBarGap
             radius: Appearance?.rounding.full ?? 9999
             color: root.highlightColor
         }

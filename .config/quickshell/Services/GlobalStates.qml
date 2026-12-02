@@ -1,7 +1,7 @@
 import qs.Modules.Common
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Io
 pragma Singleton
 pragma ComponentBehavior: Bound
@@ -16,7 +16,7 @@ Singleton {
     property bool screenLocked: false
 
     function applyGameMode(): void {
-        Hyprland.dispatch("function() hl.config({ animations = { enabled = false }, decoration = { shadow = { enabled = false }, blur = { enabled = false }, rounding = 0 }, general = { gaps_in = 0, gaps_out = 0, border_size = 1, allow_tearing = true } }) end");
+        HyprlandApi.Hyprland.dispatch("function() hl.config({ animations = { enabled = false }, decoration = { shadow = { enabled = false }, blur = { enabled = false }, rounding = 0 }, general = { gaps_in = 0, gaps_out = 0, border_size = 1, allow_tearing = true } }) end");
     }
 
     // Strips the compositor's eye candy; shell surfaces watch gameMode to drop their own rounding
@@ -29,7 +29,7 @@ Singleton {
     }
 
     Connections {
-        target: Hyprland
+        target: HyprlandApi.Hyprland
 
         function onRawEvent(event) {
             if (event.name === "configreloaded" && root.gameMode)
@@ -68,11 +68,11 @@ Singleton {
         // interval: 0
         repeat: false
         onTriggered: {
-            workspaceShowNumbers = true
+            root.workspaceShowNumbers = true
         }
     }
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "gameModeToggle"
         description: qsTr("Toggle game mode")
 
@@ -81,7 +81,7 @@ Singleton {
         }
     }
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "workspaceNumber"
         description: qsTr("Hold to show workspace numbers, release to show icons")
 
@@ -90,7 +90,7 @@ Singleton {
         }
         onReleased: {
             workspaceShowNumbersTimer.stop()
-            workspaceShowNumbers = false
+            root.workspaceShowNumbers = false
         }
     }
 }

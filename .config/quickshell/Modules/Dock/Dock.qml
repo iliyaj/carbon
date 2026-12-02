@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -9,13 +11,13 @@ import Quickshell.Io
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 Scope { // Scope
     id: root
     readonly property bool pinned: ConfigOptions?.dock.pinnedOnStartup ?? false
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "dockToggle"
         description: qsTr("Toggles automatic dock hiding")
 
@@ -111,11 +113,17 @@ Scope { // Scope
                             spacing: 3
                             property real padding: 5
 
-                            DockApps { id: dockApps; }
-                            DockSeparator {}
+                            DockApps {
+                                id: dockApps
+                                dockPadding: dockRow.padding
+                            }
+                            DockSeparator {
+                                dockPadding: dockRow.padding
+                            }
                             DockButton {
+                                dockPadding: dockRow.padding
                                 Layout.fillHeight: true
-                                onClicked: Hyprland.dispatch("hl.dsp.global([[quickshell:overviewToggle]])")
+                                onClicked: HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:overviewToggle]])")
                                 contentItem: MaterialSymbol {
                                     anchors.fill: parent
                                     horizontalAlignment: Text.AlignHCenter

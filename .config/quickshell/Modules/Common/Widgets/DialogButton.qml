@@ -25,7 +25,7 @@ RippleButton {
         anchors.fill: parent
         anchors.leftMargin: 15
         anchors.rightMargin: 15
-        text: buttonText
+        text: button.buttonText
         horizontalAlignment: Text.AlignHCenter
         font.pixelSize: Appearance?.font.pixelSize.small ?? 12
         color: button.enabled ? button.colEnabled : button.colDisabled

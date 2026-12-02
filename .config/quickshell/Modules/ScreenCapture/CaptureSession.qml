@@ -7,7 +7,7 @@ import qs.Services
 import "capture_geometry.js" as CaptureGeometry
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Io
 import Quickshell.Wayland
 
@@ -203,7 +203,7 @@ Scope {
 
     PanelWindow {
         visible: root.countdown > 0 && !root.owner.sessions.some(session => ["preparing", "capturing"].includes(session.state))
-        screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
+        screen: Quickshell.screens.find(s => s.name === HyprlandApi.Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
         anchors { top: true; right: true }
         margins { top: 56; right: 16 }
         implicitWidth: 280
@@ -240,9 +240,9 @@ Scope {
             try {
                 root.capturedLayout = CaptureGeometry.layout(JSON.parse(layoutResult.text), Array.from(Quickshell.screens))
                 root.monitorName = root.request.target === "monitor" ? root.request.monitor
-                    : root.request.target === "desktop" ? "" : Hyprland.focusedMonitor?.name ?? ""
+                    : root.request.target === "desktop" ? "" : HyprlandApi.Hyprland.focusedMonitor?.name ?? ""
                 root.area = CaptureGeometry.captureArea(root.capturedLayout, root.request.target, root.monitorName)
-                root.chooserScreen = Quickshell.screens.find(s => s.name === (root.monitorName || Hyprland.focusedMonitor?.name)) ?? Quickshell.screens[0]
+                root.chooserScreen = Quickshell.screens.find(s => s.name === (root.monitorName || HyprlandApi.Hyprland.focusedMonitor?.name)) ?? Quickshell.screens[0]
                 if (!root.chooserScreen) throw new Error("No screen is available for selection.")
             } catch (error) { root.fail(error.message); return }
             directoryProcess.running = true

@@ -7,7 +7,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Mpris
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 Item {
     id: root
@@ -20,10 +20,10 @@ Item {
     implicitHeight: 40
 
     Timer {
-        running: activePlayer?.playbackState == MprisPlaybackState.Playing
+        running: root.activePlayer?.playbackState == MprisPlaybackState.Playing
         interval: 1000
         repeat: true
-        onTriggered: activePlayer.positionChanged()
+        onTriggered: root.activePlayer.positionChanged()
     }
 
     MouseArea {
@@ -31,13 +31,13 @@ Item {
         acceptedButtons: Qt.MiddleButton | Qt.BackButton | Qt.ForwardButton | Qt.RightButton | Qt.LeftButton
         onPressed: (event) => {
             if (event.button === Qt.MiddleButton) {
-                activePlayer.togglePlaying();
+                root.activePlayer.togglePlaying();
             } else if (event.button === Qt.BackButton) {
-                MprisController.previous(activePlayer);
+                MprisController.previous(root.activePlayer);
             } else if (event.button === Qt.ForwardButton || event.button === Qt.RightButton) {
-                activePlayer.next();
+                root.activePlayer.next();
             } else if (event.button === Qt.LeftButton) {
-                Hyprland.dispatch("hl.dsp.global([[quickshell:mediaControlsToggle]])")
+                HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:mediaControlsToggle]])")
             }
         }
     }
@@ -52,7 +52,7 @@ Item {
             Layout.alignment: Qt.AlignVCenter
             Layout.leftMargin: rowLayout.spacing
             lineWidth: 2
-            value: activePlayer?.position / activePlayer?.length
+            value: root.activePlayer?.position / root.activePlayer?.length
             size: 26
             secondaryColor: Appearance.colors.colSecondaryContainer
             primaryColor: Appearance.colors.colOnLayer1
@@ -60,7 +60,7 @@ Item {
             MaterialSymbol {
                 anchors.centerIn: parent
                 fill: 1
-                text: activePlayer?.isPlaying ? "pause" : "music_note"
+                text: root.activePlayer?.isPlaying ? "pause" : "music_note"
                 iconSize: Appearance.font.pixelSize.normal
                 color: Appearance.colors.colOnLayer1
             }
@@ -76,7 +76,7 @@ Item {
             maximumLineCount: 1
             elide: Text.ElideRight // Truncates the text on the right
             color: Appearance.colors.colOnLayer1
-            text: `${cleanedTitle}${activePlayer?.trackArtist ? ' • ' + activePlayer.trackArtist : ''}`
+            text: `${root.cleanedTitle}${root.activePlayer?.trackArtist ? ' • ' + root.activePlayer.trackArtist : ''}`
         }
 
     }

@@ -41,7 +41,7 @@ RippleButton { // Expand button
                 text: "keyboard_arrow_down"
                 iconSize: root.iconSize
                 color: Appearance.colors.colOnLayer2
-                rotation: expanded ? 180 : 0
+                rotation: root.expanded ? 180 : 0
                 Behavior on rotation {
                     animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
                 }

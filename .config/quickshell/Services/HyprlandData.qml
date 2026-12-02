@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 /**
  * Provides access to some Hyprland data not available in Quickshell.Hyprland.
@@ -40,7 +40,7 @@ Singleton {
     }
 
     Connections {
-        target: Hyprland
+        target: HyprlandApi.Hyprland
 
         function onRawEvent(event) {
             // Active-window events repeat with animated titles; neither changes cached layout data.
@@ -48,7 +48,7 @@ Singleton {
                     || event.name === "activewindowv2"
                     || event.name === "windowtitlev2")
                 return
-            updateWindowList()
+            root.updateWindowList()
         }
     }
 
@@ -59,8 +59,8 @@ Singleton {
             onRead: (data) => {
                 root.windowList = JSON.parse(data)
                 let tempWinByAddress = {}
-                for (var i = 0; i < root.windowList.length; ++i) {
-                    var win = root.windowList[i]
+                for (let i = 0; i < root.windowList.length; ++i) {
+                    const win = root.windowList[i]
                     tempWinByAddress[win.address] = win
                 }
                 root.windowByAddress = tempWinByAddress

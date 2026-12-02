@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -37,7 +39,7 @@ Item {
         color: Appearance.colors.colSurfaceContainerHigh
         radius: Appearance.rounding.normal
         anchors.fill: parent
-        anchors.margins: dialogMargin
+        anchors.margins: root.dialogMargin
         implicitHeight: dialogColumnLayout.implicitHeight
 
         ColumnLayout {
@@ -47,9 +49,9 @@ Item {
 
             StyledText {
                 id: dialogTitle
-                Layout.topMargin: dialogPadding
-                Layout.leftMargin: dialogPadding
-                Layout.rightMargin: dialogPadding
+                Layout.topMargin: root.dialogPadding
+                Layout.leftMargin: root.dialogPadding
+                Layout.rightMargin: root.dialogPadding
                 Layout.alignment: Qt.AlignLeft
                 color: Appearance.m3colors.m3onSurface
                 font.pixelSize: Appearance.font.pixelSize.larger
@@ -60,8 +62,8 @@ Item {
                 color: Appearance.m3colors.m3outline
                 implicitHeight: 1
                 Layout.fillWidth: true
-                Layout.leftMargin: dialogPadding
-                Layout.rightMargin: dialogPadding
+                Layout.leftMargin: root.dialogPadding
+                Layout.rightMargin: root.dialogPadding
             }
 
             ListView {
@@ -101,15 +103,15 @@ Item {
                 color: Appearance.m3colors.m3outline
                 implicitHeight: 1
                 Layout.fillWidth: true
-                Layout.leftMargin: dialogPadding
-                Layout.rightMargin: dialogPadding
+                Layout.leftMargin: root.dialogPadding
+                Layout.rightMargin: root.dialogPadding
             }
 
             RowLayout {
                 id: dialogButtonsRowLayout
-                Layout.bottomMargin: dialogPadding
-                Layout.leftMargin: dialogPadding
-                Layout.rightMargin: dialogPadding
+                Layout.bottomMargin: root.dialogPadding
+                Layout.leftMargin: root.dialogPadding
+                Layout.rightMargin: root.dialogPadding
                 Layout.alignment: Qt.AlignRight
 
                 DialogButton {

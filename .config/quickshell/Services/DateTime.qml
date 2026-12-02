@@ -9,6 +9,7 @@ pragma ComponentBehavior: Bound
  * A nice wrapper for date and time strings.
  */
 Singleton {
+    id: root
     property string time: Qt.locale().toString(clock.date, ConfigOptions?.time.format ?? "hh:mm")
     property string date: Qt.locale().toString(clock.date, ConfigOptions?.time.dateFormat ?? "dddd, dd/MM")
     property string collapsedCalendarFormat: Qt.locale().toString(clock.date, "dd MMMM yyyy")
@@ -38,7 +39,7 @@ Singleton {
             if (days > 0) formatted += `${days}d`
             if (hours > 0) formatted += `${formatted ? ", " : ""}${hours}h`
             if (minutes > 0 || !formatted) formatted += `${formatted ? ", " : ""}${minutes}m`
-            uptime = formatted
+            root.uptime = formatted
             interval = ConfigOptions?.resources?.updateInterval ?? 3000
         }
     }

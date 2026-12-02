@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -6,13 +7,13 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Wayland
 
 Scope {
     id: root
     property bool showOsdValues: false
-    property var focusedScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name)
+    property var focusedScreen: Quickshell.screens.find(s => s.name === HyprlandApi.Hyprland.focusedMonitor?.name)
     property var brightnessMonitor: Brightness.getMonitorForScreen(focusedScreen)
 
     function triggerOsd() {
@@ -26,7 +27,7 @@ Scope {
         repeat: false
         running: false
         onTriggered: {
-            showOsdValues = false
+            root.showOsdValues = false
         }
     }
 
@@ -48,7 +49,7 @@ Scope {
 
     Loader {
         id: osdLoader
-        active: showOsdValues
+        active: root.showOsdValues
 
         sourceComponent: PanelWindow {
             id: osdRoot
@@ -124,15 +125,15 @@ Scope {
         }
 
         function hide() {
-            showOsdValues = false
+            root.showOsdValues = false
         }
 
         function toggle() {
-            showOsdValues = !showOsdValues
+            root.showOsdValues = !root.showOsdValues
         }
 	}
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "osdBrightnessTrigger"
         description: qsTr("Triggers brightness OSD on press")
 
@@ -140,7 +141,7 @@ Scope {
             root.triggerOsd()
         }
     }
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "osdBrightnessHide"
         description: qsTr("Hides brightness OSD on press")
 

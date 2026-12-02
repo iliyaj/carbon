@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -7,15 +9,16 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Io
 import Quickshell.Widgets
 import Qt5Compat.GraphicalEffects
 
 Item {
+    id: root
     required property var bar
     property bool borderless: ConfigOptions.bar.borderless
-    readonly property HyprlandMonitor monitor: Hyprland.monitorFor(bar.screen)
+    readonly property HyprlandApi.HyprlandMonitor monitor: HyprlandApi.Hyprland.monitorFor(bar.screen)
     readonly property Toplevel activeWindow: ToplevelManager.activeToplevel
 
     readonly property int workspaceGroup: Math.floor(((monitor?.activeWorkspace?.id ?? 1) - 1) / ConfigOptions.bar.workspaces.shown)
@@ -28,21 +31,18 @@ Item {
     property real workspaceIconMarginShrinked: -4
     property int workspaceIndexInGroup: ((monitor?.activeWorkspace?.id ?? 1) - 1) % ConfigOptions.bar.workspaces.shown
 
-    // Function to update workspaceOccupied
     function updateWorkspaceOccupied() {
         workspaceOccupied = Array.from({ length: ConfigOptions.bar.workspaces.shown }, (_, i) => {
-            return Hyprland.workspaces.values.some(ws => ws.id === workspaceGroup * ConfigOptions.bar.workspaces.shown + i + 1);
+            return HyprlandApi.Hyprland.workspaces.values.some(ws => ws.id === workspaceGroup * ConfigOptions.bar.workspaces.shown + i + 1);
         })
     }
 
-    // Initialize workspaceOccupied when the component is created
     Component.onCompleted: updateWorkspaceOccupied()
 
-    // Listen for changes in Hyprland.workspaces.values
     Connections {
-        target: Hyprland.workspaces
+        target: HyprlandApi.Hyprland.workspaces
         function onValuesChanged() {
-            updateWorkspaceOccupied();
+            root.updateWorkspaceOccupied();
         }
     }
 
@@ -53,9 +53,9 @@ Item {
     WheelHandler {
         onWheel: (event) => {
             if (event.angleDelta.y < 0)
-                Hyprland.dispatch("hl.dsp.focus({ workspace = [[r+1]] })");
+                HyprlandApi.Hyprland.dispatch("hl.dsp.focus({ workspace = [[r+1]] })");
             else if (event.angleDelta.y > 0)
-                Hyprland.dispatch("hl.dsp.focus({ workspace = [[r-1]] })");
+                HyprlandApi.Hyprland.dispatch("hl.dsp.focus({ workspace = [[r-1]] })");
         }
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
     }
@@ -65,7 +65,7 @@ Item {
         acceptedButtons: Qt.BackButton
         onPressed: (event) => {
             if (event.button === Qt.BackButton) {
-                Hyprland.dispatch("hl.dsp.workspace.toggle_special([[special]])");
+                HyprlandApi.Hyprland.dispatch("hl.dsp.workspace.toggle_special([[special]])");
             }
         }
     }
@@ -83,12 +83,14 @@ Item {
             model: ConfigOptions.bar.workspaces.shown
 
             Rectangle {
+                required property int index
+
                 z: 1
-                implicitWidth: workspaceButtonWidth
-                implicitHeight: workspaceButtonWidth
+                implicitWidth: root.workspaceButtonWidth
+                implicitHeight: root.workspaceButtonWidth
                 radius: Appearance.rounding.full
-                property var leftOccupied: (workspaceOccupied[index-1] && !(!activeWindow?.activated && monitor?.activeWorkspace?.id === index))
-                property var rightOccupied: (workspaceOccupied[index+1] && !(!activeWindow?.activated && monitor?.activeWorkspace?.id === index+2))
+                property var leftOccupied: (root.workspaceOccupied[index-1] && !(!root.activeWindow?.activated && root.monitor?.activeWorkspace?.id === index))
+                property var rightOccupied: (root.workspaceOccupied[index+1] && !(!root.activeWindow?.activated && root.monitor?.activeWorkspace?.id === index+2))
                 property var radiusLeft: leftOccupied ? 0 : Appearance.rounding.full
                 property var radiusRight: rightOccupied ? 0 : Appearance.rounding.full
 
@@ -98,7 +100,7 @@ Item {
                 bottomRightRadius: radiusRight
 
                 color: ColorUtils.transparentize(Appearance.m3colors.m3secondaryContainer, 0.4)
-                opacity: (workspaceOccupied[index] && !(!activeWindow?.activated && monitor?.activeWorkspace?.id === index+1)) ? 1 : 0
+                opacity: (root.workspaceOccupied[index] && !(!root.activeWindow?.activated && root.monitor?.activeWorkspace?.id === index+1)) ? 1 : 0
 
                 Behavior on opacity {
                     animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
@@ -122,15 +124,15 @@ Item {
         z: 2
         // Make active ws indicator, which has a brighter color, smaller to look like it is of the same size as ws occupied highlight
         property real activeWorkspaceMargin: 2
-        implicitHeight: workspaceButtonWidth - activeWorkspaceMargin * 2
+        implicitHeight: root.workspaceButtonWidth - activeWorkspaceMargin * 2
         radius: Appearance.rounding.full
         color: Appearance.colors.colPrimary
         anchors.verticalCenter: parent.verticalCenter
 
-        property real idx1: workspaceIndexInGroup
-        property real idx2: workspaceIndexInGroup
-        x: Math.min(idx1, idx2) * workspaceButtonWidth + activeWorkspaceMargin
-        implicitWidth: Math.abs(idx1 - idx2) * workspaceButtonWidth + workspaceButtonWidth - activeWorkspaceMargin * 2
+        property real idx1: root.workspaceIndexInGroup
+        property real idx2: root.workspaceIndexInGroup
+        x: Math.min(idx1, idx2) * root.workspaceButtonWidth + activeWorkspaceMargin
+        implicitWidth: Math.abs(idx1 - idx2) * root.workspaceButtonWidth + root.workspaceButtonWidth - activeWorkspaceMargin * 2
 
         Behavior on activeWorkspaceMargin {
             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
@@ -163,15 +165,17 @@ Item {
 
             Button {
                 id: button
-                property int workspaceValue: workspaceGroup * ConfigOptions.bar.workspaces.shown + index + 1
+                required property int index
+
+                property int workspaceValue: root.workspaceGroup * ConfigOptions.bar.workspaces.shown + index + 1
                 Layout.fillHeight: true
-                onPressed: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspaceValue} })`)
-                width: workspaceButtonWidth
+                onPressed: HyprlandApi.Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspaceValue} })`)
+                width: root.workspaceButtonWidth
 
                 background: Item {
                     id: workspaceButtonBackground
-                    implicitWidth: workspaceButtonWidth
-                    implicitHeight: workspaceButtonWidth
+                    implicitWidth: root.workspaceButtonWidth
+                    implicitHeight: root.workspaceButtonWidth
                     property var biggestWindow: {
                         const windowsInThisWorkspace = HyprlandData.windowList.filter(w => w.workspace.id == button.workspaceValue)
                         return windowsInThisWorkspace.reduce((maxWin, win) => {
@@ -195,9 +199,9 @@ Item {
                         font.pixelSize: Appearance.font.pixelSize.small - ((text.length - 1) * (text !== "10") * 2)
                         text: `${button.workspaceValue}`
                         elide: Text.ElideRight
-                        color: (monitor?.activeWorkspace?.id == button.workspaceValue) ?
+                        color: (root.monitor?.activeWorkspace?.id == button.workspaceValue) ?
                             Appearance.m3colors.m3onPrimary :
-                            (workspaceOccupied[index] ? Appearance.m3colors.m3onSecondaryContainer :
+                            (root.workspaceOccupied[button.index] ? Appearance.m3colors.m3onSecondaryContainer :
                                 Appearance.colors.colOnLayer1Inactive)
 
                         Behavior on opacity {
@@ -211,12 +215,12 @@ Item {
                             ) ? 0 : 1
                         visible: opacity > 0
                         anchors.centerIn: parent
-                        width: workspaceButtonWidth * 0.18
+                        width: root.workspaceButtonWidth * 0.18
                         height: width
                         radius: width / 2
-                        color: (monitor?.activeWorkspace?.id == button.workspaceValue) ?
+                        color: (root.monitor?.activeWorkspace?.id == button.workspaceValue) ?
                             Appearance.m3colors.m3onPrimary :
-                            (workspaceOccupied[index] ? Appearance.m3colors.m3onSecondaryContainer :
+                            (root.workspaceOccupied[button.index] ? Appearance.m3colors.m3onSecondaryContainer :
                                 Appearance.colors.colOnLayer1Inactive)
 
                         Behavior on opacity {
@@ -225,23 +229,23 @@ Item {
                     }
                     Item { // Main app icon
                         anchors.centerIn: parent
-                        width: workspaceButtonWidth
-                        height: workspaceButtonWidth
+                        width: root.workspaceButtonWidth
+                        height: root.workspaceButtonWidth
                         opacity: !ConfigOptions?.bar.workspaces.showAppIcons ? 0 :
                             (workspaceButtonBackground.biggestWindow && !GlobalStates.workspaceShowNumbers && ConfigOptions?.bar.workspaces.showAppIcons) ?
-                            1 : workspaceButtonBackground.biggestWindow ? workspaceIconOpacityShrinked : 0
+                            1 : workspaceButtonBackground.biggestWindow ? root.workspaceIconOpacityShrinked : 0
                             visible: opacity > 0
                         IconImage {
                             id: mainAppIcon
                             anchors.bottom: parent.bottom
                             anchors.right: parent.right
                             anchors.bottomMargin: (!GlobalStates.workspaceShowNumbers && ConfigOptions?.bar.workspaces.showAppIcons) ?
-                                (workspaceButtonWidth - workspaceIconSize) / 2 : workspaceIconMarginShrinked
+                                (root.workspaceButtonWidth - root.workspaceIconSize) / 2 : root.workspaceIconMarginShrinked
                             anchors.rightMargin: (!GlobalStates.workspaceShowNumbers && ConfigOptions?.bar.workspaces.showAppIcons) ?
-                                (workspaceButtonWidth - workspaceIconSize) / 2 : workspaceIconMarginShrinked
+                                (root.workspaceButtonWidth - root.workspaceIconSize) / 2 : root.workspaceIconMarginShrinked
 
                             source: workspaceButtonBackground.mainAppIconSource
-                            implicitSize: (!GlobalStates.workspaceShowNumbers && ConfigOptions?.bar.workspaces.showAppIcons) ? workspaceIconSize : workspaceIconSizeShrinked
+                            implicitSize: (!GlobalStates.workspaceShowNumbers && ConfigOptions?.bar.workspaces.showAppIcons) ? root.workspaceIconSize : root.workspaceIconSizeShrinked
 
                             Behavior on opacity {
                                 animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)

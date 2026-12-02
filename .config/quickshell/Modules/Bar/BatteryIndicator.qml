@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -28,7 +30,7 @@ Item {
         anchors.centerIn: parent
 
         Rectangle {
-            implicitWidth: (isCharging ? (boltIconLoader?.item?.width ?? 0) : 0)
+            implicitWidth: (root.isCharging ? (boltIconLoader?.item?.width ?? 0) : 0)
 
             Behavior on implicitWidth {
                 animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
@@ -38,24 +40,24 @@ Item {
         StyledText {
             Layout.alignment: Qt.AlignVCenter
             color: Appearance.colors.colOnLayer1
-            text: `${Math.round(percentage * 100)}`
+            text: `${Math.round(root.percentage * 100)}`
         }
 
         CircularProgress {
             Layout.alignment: Qt.AlignVCenter
             lineWidth: 2
-            value: percentage
+            value: root.percentage
             size: 26
-            secondaryColor: (isLow && !isCharging) ? batteryLowBackground : Appearance.colors.colSecondaryContainer
-            primaryColor: (isLow && !isCharging) ? batteryLowOnBackground : Appearance.colors.colOnLayer1
-            fill: (isLow && !isCharging)
+            secondaryColor: (root.isLow && !root.isCharging) ? root.batteryLowBackground : Appearance.colors.colSecondaryContainer
+            primaryColor: (root.isLow && !root.isCharging) ? root.batteryLowOnBackground : Appearance.colors.colOnLayer1
+            fill: (root.isLow && !root.isCharging)
 
             MaterialSymbol {
                 anchors.centerIn: parent
                 fill: 1
                 text: "battery_full"
                 iconSize: Appearance.font.pixelSize.normal
-                color: (isLow && !isCharging) ? batteryLowOnBackground : Appearance.colors.colOnLayer1
+                color: (root.isLow && !root.isCharging) ? root.batteryLowOnBackground : Appearance.colors.colOnLayer1
             }
 
         }
@@ -71,7 +73,7 @@ Item {
         Connections {
             target: root
             function onIsChargingChanged() {
-                if (isCharging) boltIconLoader.active = true
+                if (root.isCharging) boltIconLoader.active = true
             }
         }
 
@@ -82,7 +84,7 @@ Item {
             iconSize: Appearance.font.pixelSize.large
             color: Appearance.colors.colOnLayer1
             visible: opacity > 0 // Only show when charging
-            opacity: isCharging ? 1 : 0 // Keep opacity for visibility
+            opacity: root.isCharging ? 1 : 0 // Keep opacity for visibility
             onVisibleChanged: {
                 if (!visible) boltIconLoader.active = false
             }

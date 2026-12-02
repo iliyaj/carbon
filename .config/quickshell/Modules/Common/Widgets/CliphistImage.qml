@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -58,11 +60,11 @@ Rectangle {
     Process {
         id: decodeImageProcess
         command: ["bash", "-c",
-            `[ -f ${imageDecodeFilePath} ] || echo '${StringUtils.shellSingleQuoteEscape(root.entry)}' | cliphist decode > '${imageDecodeFilePath}'`
+            `[ -f ${root.imageDecodeFilePath} ] || echo '${StringUtils.shellSingleQuoteEscape(root.entry)}' | cliphist decode > '${root.imageDecodeFilePath}'`
         ]
         onExited: (exitCode, exitStatus) => {
             if (exitCode === 0) {
-                root.source = imageDecodeFilePath
+                root.source = root.imageDecodeFilePath
             } else {
                 console.error("[CliphistImage] Failed to decode image for entry:", root.entry)
                 root.source = ""

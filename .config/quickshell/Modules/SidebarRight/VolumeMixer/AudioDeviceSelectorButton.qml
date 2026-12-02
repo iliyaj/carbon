@@ -29,7 +29,7 @@ GroupButton {
             Layout.leftMargin: 5
             color: Appearance.colors.colOnLayer2
             iconSize: Appearance.font.pixelSize.hugeass
-            text: input ? "mic_external_on" : "media_output"
+            text: button.input ? "mic_external_on" : "media_output"
         }
 
         ColumnLayout {
@@ -40,14 +40,14 @@ GroupButton {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.font.pixelSize.normal
-                text: input ? qsTr("Input") : qsTr("Output")
+                text: button.input ? qsTr("Input") : qsTr("Output")
                 color: Appearance.colors.colOnLayer2
             }
             StyledText {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 font.pixelSize: Appearance.font.pixelSize.smaller
-                text: (input ? Pipewire.defaultAudioSource?.description : Pipewire.defaultAudioSink?.description) ?? qsTr("Unknown")
+                text: (button.input ? Pipewire.defaultAudioSource?.description : Pipewire.defaultAudioSink?.description) ?? qsTr("Unknown")
                 color: Appearance.m3colors.m3outline
             }
         }

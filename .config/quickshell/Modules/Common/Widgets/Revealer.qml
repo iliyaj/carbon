@@ -16,11 +16,11 @@ Item {
     visible: reveal || (width > 0 && height > 0)
 
     Behavior on implicitWidth {
-        enabled: !vertical
+        enabled: !root.vertical
         animation: Appearance.animation.elementMoveEnter.numberAnimation.createObject(this)
     }
     Behavior on implicitHeight {
-        enabled: vertical
+        enabled: root.vertical
         animation: Appearance.animation.elementMoveEnter.numberAnimation.createObject(this)
     }
 }

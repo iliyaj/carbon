@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -223,7 +225,7 @@ Item {
         sourceComponent: SelectionDialog {
             id: languageSelectorDialog
             titleText: qsTr("Select Language")
-            items: root.languages
+            items: Array.from(root.languages)
             defaultChoice: root.languageSelectorTarget ? root.targetLanguage : root.sourceLanguage
             onCanceled: () => {
                 root.showLanguageSelector = false;

@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.SidebarRight.Calendar
@@ -6,6 +8,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 Item {
+    id: root
+
     // Layout.topMargin: 10
     anchors.topMargin: 10
     property int monthShift: 0
@@ -29,9 +33,9 @@ Item {
         anchors.fill: parent
         onWheel: (event) => {
             if (event.angleDelta.y > 0) {
-                monthShift--;
+                root.monthShift--;
             } else if (event.angleDelta.y < 0) {
-                monthShift++;
+                root.monthShift++;
             }
         }
     }
@@ -47,10 +51,10 @@ Item {
             spacing: 5
             CalendarHeaderButton {
                 clip: true
-                buttonText: `${monthShift != 0 ? "• " : ""}${viewingDate.toLocaleDateString(Qt.locale(), "MMMM yyyy")}`
-                tooltipText: (monthShift === 0) ? "" : qsTr("Jump to current month")
+                buttonText: `${root.monthShift != 0 ? "• " : ""}${root.viewingDate.toLocaleDateString(Qt.locale(), "MMMM yyyy")}`
+                tooltipText: (root.monthShift === 0) ? "" : qsTr("Jump to current month")
                 onClicked: {
-                    monthShift = 0;
+                    root.monthShift = 0;
                 }
             }
             Item {
@@ -60,7 +64,7 @@ Item {
             CalendarHeaderButton {
                 forceCircle: true
                 onClicked: {
-                    monthShift--;
+                    root.monthShift--;
                 }
                 contentItem: MaterialSymbol {
                     text: "chevron_left"
@@ -72,7 +76,7 @@ Item {
             CalendarHeaderButton {
                 forceCircle: true
                 onClicked: {
-                    monthShift++;
+                    root.monthShift++;
                 }
                 contentItem: MaterialSymbol {
                     text: "chevron_right"
@@ -92,6 +96,8 @@ Item {
             Repeater {
                 model: CalendarLayout.weekDays
                 delegate: CalendarDayButton {
+                    required property var modelData
+
                     day: modelData.day
                     isToday: modelData.today
                     bold: true
@@ -103,17 +109,21 @@ Item {
         // Real week rows
         Repeater {
             id: calendarRows
-            // model: calendarLayout
             model: 6
             delegate: RowLayout {
+                id: weekRow
+                required property int index
+
                 Layout.alignment: Qt.AlignHCenter
                 Layout.fillHeight: false
                 spacing: 5
                 Repeater {
-                    model: Array(7).fill(modelData)
+                    model: 7
                     delegate: CalendarDayButton {
-                        day: calendarLayout[modelData][index].day
-                        isToday: calendarLayout[modelData][index].today
+                        required property int index
+
+                        day: root.calendarLayout[weekRow.index][index].day
+                        isToday: root.calendarLayout[weekRow.index][index].today
                     }
                 }
             }

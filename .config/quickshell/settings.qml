@@ -83,7 +83,7 @@ ApplicationWindow {
         focus: root.visible
         anchors {
             fill: parent
-            margins: contentPadding
+            margins: root.contentPadding
         }
         spacing: Appearance.spacing.sm
 
@@ -157,7 +157,7 @@ ApplicationWindow {
         Item { // Window content
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.topMargin: contentPadding
+            Layout.topMargin: root.contentPadding
 
             Rectangle { // Content container
                 anchors.fill: parent

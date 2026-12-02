@@ -4,8 +4,11 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 Rectangle {
-    Layout.topMargin: Appearance.sizes.elevationMargin + dockRow.padding + Appearance.rounding.normal
-    Layout.bottomMargin: Appearance.sizes.hyprlandGapsOut + dockRow.padding + Appearance.rounding.normal
+    id: root
+    required property real dockPadding
+
+    Layout.topMargin: Appearance.sizes.elevationMargin + root.dockPadding + Appearance.rounding.normal
+    Layout.bottomMargin: Appearance.sizes.hyprlandGapsOut + root.dockPadding + Appearance.rounding.normal
     Layout.fillHeight: true
     implicitWidth: 1
     color: Appearance.colors.colOutlineVariant

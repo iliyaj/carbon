@@ -35,8 +35,8 @@ ToolTip {
             anchors.horizontalCenter: contentItemBackground.horizontalCenter
             color: Appearance?.colors.colTooltip ?? "#3C4043"
             radius: Appearance?.rounding.verysmall ?? 7
-            width: internalVisibleCondition ? (tooltipTextObject.width + 2 * padding) : 0
-            height: internalVisibleCondition ? (tooltipTextObject.height + 2 * padding) : 0
+            width: root.internalVisibleCondition ? (tooltipTextObject.width + 2 * root.padding) : 0
+            height: root.internalVisibleCondition ? (tooltipTextObject.height + 2 * root.padding) : 0
             clip: true
 
             Behavior on width {
@@ -49,7 +49,7 @@ ToolTip {
             StyledText {
                 id: tooltipTextObject
                 anchors.centerIn: parent
-                text: content
+                text: root.content
                 font.pixelSize: Appearance?.font.pixelSize.smaller ?? 14
                 font.hintingPreference: Font.PreferNoHinting // Prevent shaky text
                 color: Appearance?.colors.colOnTooltip ?? "#FFFFFF"

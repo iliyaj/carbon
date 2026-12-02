@@ -17,6 +17,7 @@ import Quickshell.Hyprland
 
 Item {
     id: root
+    required property real dockPadding
     property real maxWindowPreviewHeight: 200
     property real maxWindowPreviewWidth: 300
     property real windowControlsHeight: 30
@@ -87,6 +88,7 @@ Item {
         }
         delegate: DockAppButton {
             required property var modelData
+            dockPadding: root.dockPadding
             appToplevel: modelData
             appListRoot: root
         }

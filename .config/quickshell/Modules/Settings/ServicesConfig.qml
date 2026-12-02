@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Functions
@@ -19,7 +19,7 @@ ContentPage {
     function openOpenLogi(): void {
         const window = HyprlandData.windowList.find(client => client.class === root.openLogiEntry.startupClass)
         if (window?.address) {
-            Hyprland.dispatch(`hl.dsp.focus({ window = ${LuaUtils.stringLiteral(`address:${window.address}`)} })`)
+            HyprlandApi.Hyprland.dispatch(`hl.dsp.focus({ window = ${LuaUtils.stringLiteral(`address:${window.address}`)} })`)
             return
         }
 

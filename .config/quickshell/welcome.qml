@@ -10,7 +10,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -40,7 +40,7 @@ ApplicationWindow {
     ColumnLayout {
         anchors {
             fill: parent
-            margins: contentPadding
+            margins: root.contentPadding
         }
 
         Item { // Titlebar
@@ -185,7 +185,7 @@ ApplicationWindow {
                         RippleButtonWithIcon {
                             materialIcon: "keyboard_alt"
                             onClicked: {
-                                Hyprland.dispatch("hl.dsp.global([[quickshell:cheatsheetOpen]])")
+                                HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:cheatsheetOpen]])")
                             }
                             mainContentComponent: Component {
                                 RowLayout {

@@ -1,7 +1,8 @@
+pragma ComponentBehavior: Bound
 import qs.Modules.Common
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Io
 import Quickshell.Wayland
 
@@ -45,7 +46,7 @@ Scope {
             id: window
 
             required property var modelData
-            readonly property HyprlandMonitor monitor: Hyprland.monitorFor(window.screen)
+            readonly property HyprlandApi.HyprlandMonitor monitor: HyprlandApi.Hyprland.monitorFor(window.screen)
 
             screen: modelData
             color: "transparent"

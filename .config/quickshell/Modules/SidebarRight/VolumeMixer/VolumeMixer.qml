@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -176,9 +178,9 @@ Item {
 
                 StyledText {
                     id: dialogTitle
-                    Layout.topMargin: dialogMargins
-                    Layout.leftMargin: dialogMargins
-                    Layout.rightMargin: dialogMargins
+                    Layout.topMargin: root.dialogMargins
+                    Layout.leftMargin: root.dialogMargins
+                    Layout.rightMargin: root.dialogMargins
                     Layout.alignment: Qt.AlignLeft
                     color: Appearance.m3colors.m3onSurface
                     font.pixelSize: Appearance.font.pixelSize.larger
@@ -189,15 +191,15 @@ Item {
                     color: Appearance.m3colors.m3outline
                     implicitHeight: 1
                     Layout.fillWidth: true
-                    Layout.leftMargin: dialogMargins
-                    Layout.rightMargin: dialogMargins
+                    Layout.leftMargin: root.dialogMargins
+                    Layout.rightMargin: root.dialogMargins
                 }
 
                 Flickable {
                     id: dialogFlickable
                     Layout.fillWidth: true
                     clip: true
-                    implicitHeight: Math.min(scrimOverlay.height - dialogMargins * 8 - dialogTitle.height - dialogButtonsRowLayout.height, devicesColumnLayout.implicitHeight)
+                    implicitHeight: Math.min(scrimOverlay.height - root.dialogMargins * 8 - dialogTitle.height - dialogButtonsRowLayout.height, devicesColumnLayout.implicitHeight)
 
                     contentHeight: devicesColumnLayout.implicitHeight
 
@@ -229,7 +231,7 @@ Item {
                                     target: root
                                     function onShowDeviceSelectorChanged() {
                                         if(!root.showDeviceSelector) return;
-                                        radioButton.checked = (modelData.id === Pipewire.defaultAudioSink?.id)
+                                        radioButton.checked = (radioButton.modelData.id === Pipewire.defaultAudioSink?.id)
                                     }
                                 }
 
@@ -241,7 +243,7 @@ Item {
                             }
                         }
                         Item {
-                            implicitHeight: dialogMargins
+                            implicitHeight: root.dialogMargins
                         }
                     }
                 }
@@ -250,15 +252,15 @@ Item {
                     color: Appearance.m3colors.m3outline
                     implicitHeight: 1
                     Layout.fillWidth: true
-                    Layout.leftMargin: dialogMargins
-                    Layout.rightMargin: dialogMargins
+                    Layout.leftMargin: root.dialogMargins
+                    Layout.rightMargin: root.dialogMargins
                 }
 
                 RowLayout {
                     id: dialogButtonsRowLayout
-                    Layout.bottomMargin: dialogMargins
-                    Layout.leftMargin: dialogMargins
-                    Layout.rightMargin: dialogMargins
+                    Layout.bottomMargin: root.dialogMargins
+                    Layout.leftMargin: root.dialogMargins
+                    Layout.rightMargin: root.dialogMargins
                     Layout.alignment: Qt.AlignRight
 
                     DialogButton {

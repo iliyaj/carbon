@@ -68,18 +68,19 @@ FloatingWindow {
                 Repeater {
                     model: [qsTr("X"), qsTr("Y"), qsTr("Width"), qsTr("Height")]
                     delegate: ColumnLayout {
+                        id: regionField
                         required property int index
                         required property string modelData
                         Layout.fillWidth: true
                         property alias value: field.value
-                        Label { text: modelData }
+                        Label { text: regionField.modelData }
                         SpinBox {
                             id: field
-                            objectName: "captureRegionValue" + index
+                            objectName: "captureRegionValue" + regionField.index
                             Layout.fillWidth: true
-                            from: index < 2 ? 0 : 1
+                            from: regionField.index < 2 ? 0 : 1
                             to: 100000
-                            value: index < 2 ? 0 : 1080
+                            value: regionField.index < 2 ? 0 : 1080
                             editable: true
                         }
                     }
@@ -105,14 +106,17 @@ FloatingWindow {
             Repeater {
                 model: root.owner.sessions
                 delegate: RowLayout {
+                    id: activeCapture
                     required property var modelData
                     Layout.fillWidth: true
                     Label {
                         Layout.fillWidth: true
-                        text: qsTr("Capture %1 — %2%3").arg(modelData.sessionId).arg(modelData.state)
-                            .arg(modelData.countdown > 0 ? " (" + modelData.countdown + " s)" : "")
+                        text: qsTr("Capture %1 — %2%3")
+                            .arg(activeCapture.modelData.sessionId)
+                            .arg(activeCapture.modelData.state)
+                            .arg(activeCapture.modelData.countdown > 0 ? " (" + activeCapture.modelData.countdown + " s)" : "")
                     }
-                    DialogButton { buttonText: qsTr("Cancel"); onClicked: root.owner.cancel(modelData.sessionId) }
+                    DialogButton { buttonText: qsTr("Cancel"); onClicked: root.owner.cancel(activeCapture.modelData.sessionId) }
                 }
             }
             RowLayout {

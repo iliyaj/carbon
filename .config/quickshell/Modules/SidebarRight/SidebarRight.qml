@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -12,7 +14,7 @@ import Quickshell.Io
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 Scope {
     id: root
@@ -29,7 +31,7 @@ Scope {
         }
 
         exclusiveZone: 0
-        implicitWidth: sidebarWidth
+        implicitWidth: root.sidebarWidth
         WlrLayershell.namespace: "quickshell:sidebarRight"
         // Hyprland 0.49: Focus is always exclusive and setting this breaks mouse focus grab
         // WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
@@ -41,12 +43,12 @@ Scope {
             bottom: true
         }
 
-        HyprlandFocusGrab {
+        HyprlandApi.HyprlandFocusGrab {
             id: grab
             windows: [ sidebarRoot ]
             active: GlobalStates.sidebarRightOpen
             onCleared: () => {
-                if (!active) {
+                if (!grab.active) {
                     sidebarRoot.hide()
                 }
             }
@@ -66,7 +68,7 @@ Scope {
                 bottomMargin: Appearance.sizes.hyprlandGapsOut
                 leftMargin: Appearance.sizes.elevationMargin
             }
-            width: sidebarWidth - Appearance.sizes.hyprlandGapsOut - Appearance.sizes.elevationMargin
+            width: root.sidebarWidth - Appearance.sizes.hyprlandGapsOut - Appearance.sizes.elevationMargin
             height: parent.height - Appearance.sizes.hyprlandGapsOut * 2
 
             focus: GlobalStates.sidebarRightOpen
@@ -88,14 +90,14 @@ Scope {
 
                     anchors.fill: parent
                     implicitHeight: parent.height - Appearance.sizes.hyprlandGapsOut * 2
-                    implicitWidth: sidebarWidth - Appearance.sizes.hyprlandGapsOut * 2
+                    implicitWidth: root.sidebarWidth - Appearance.sizes.hyprlandGapsOut * 2
                     color: Appearance.colors.colLayer0
                     radius: Appearance.rounding.screenRounding - Appearance.sizes.hyprlandGapsOut + 1
 
                     ColumnLayout {
-                        spacing: sidebarPadding
+                        spacing: root.sidebarPadding
                         anchors.fill: parent
-                        anchors.margins: sidebarPadding
+                        anchors.margins: root.sidebarPadding
 
                         RowLayout {
                             Layout.fillHeight: false
@@ -137,7 +139,7 @@ Scope {
                                     toggled: false
                                     buttonIcon: "settings"
                                     onClicked: {
-                                        Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
+                                        HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
                                         Quickshell.execDetached(["qs", "-p", root.settingsQmlPath])
                                     }
                                     StyledToolTip {
@@ -148,7 +150,7 @@ Scope {
                                     toggled: false
                                     buttonIcon: "power_settings_new"
                                     onClicked: {
-                                        Hyprland.dispatch("hl.dsp.global([[quickshell:sessionOpen]])")
+                                        HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sessionOpen]])")
                                     }
                                     StyledToolTip {
                                         content: qsTr("Session")
@@ -213,7 +215,7 @@ Scope {
         }
     }
 
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "sidebarRightToggle"
         description: qsTr("Toggles right sidebar on press")
 
@@ -223,7 +225,7 @@ Scope {
             if(GlobalStates.sidebarRightOpen) Notifications.timeoutAll();
         }
     }
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "sidebarRightOpen"
         description: qsTr("Opens right sidebar on press")
 
@@ -233,7 +235,7 @@ Scope {
             Notifications.timeoutAll();
         }
     }
-    GlobalShortcut {
+    HyprlandApi.GlobalShortcut {
         name: "sidebarRightClose"
         description: qsTr("Closes right sidebar on press")
 

@@ -33,7 +33,7 @@ Item {
                 spacing: 5
 
                 Repeater {
-                    model: modelData
+                    model: keyRow.modelData
                     // A normal key looks like this: {label: "a", labelShift: "A", shape: "normal", keycode: 30, type: "normal"}
                     delegate: OskKey {
                         required property var modelData

@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // pragma NativeMethodBehavior: AcceptThisObject
 import qs.Services
 import qs.Modules.Common
@@ -9,7 +11,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 RippleButton {
     id: root
@@ -94,7 +96,7 @@ RippleButton {
             AppLauncher.activateOrLaunch(root.entry)
         else
             root.itemExecute()
-        Hyprland.dispatch("hl.dsp.global([[quickshell:overviewClose]])")
+        HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:overviewClose]])")
     }
     Keys.onPressed: (event) => {
         if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
@@ -168,8 +170,8 @@ RippleButton {
             }
             RowLayout {
                 Loader { // Checkmark for copied clipboard entry
-                    visible: itemName == Quickshell.clipboardText && root.cliphistRawString
-                    active: itemName == Quickshell.clipboardText && root.cliphistRawString
+                    visible: root.itemName == Quickshell.clipboardText && root.cliphistRawString
+                    active: root.itemName == Quickshell.clipboardText && root.cliphistRawString
                     sourceComponent: Rectangle {
                         implicitWidth: activeText.implicitHeight
                         implicitHeight: activeText.implicitHeight

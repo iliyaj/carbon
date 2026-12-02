@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.Common.Functions
@@ -53,7 +55,7 @@ Button {
     }
 
     component RippleAnim: NumberAnimation {
-        duration: rippleDuration
+        duration: root.rippleDuration
         easing.type: Appearance?.animation.elementMoveEnter.type
         easing.bezierCurve: Appearance?.animationCurves.standardDecel
     }
@@ -75,7 +77,7 @@ Button {
             if (root.downAction) root.downAction();
             if (!root.rippleEnabled) return;
             const {x,y} = event
-            startRipple(x, y)
+            root.startRipple(x, y)
         }
         onReleased: (event) => {
             root.down = false

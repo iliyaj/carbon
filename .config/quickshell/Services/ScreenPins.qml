@@ -4,7 +4,7 @@ import qs.Modules.Common
 import qs.Modules.ScreenCapture
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Io
 
 Singleton {
@@ -52,7 +52,7 @@ Singleton {
 
     function show(path: string, originalPath: string): void {
         if (!owned.includes(path) || pins.some(pin => pin.path === path)) return;
-        const screen = Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0];
+        const screen = Quickshell.screens.find(s => s.name === HyprlandApi.Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0];
         pins = pins.concat([{ path: path, original: originalPath, screen: screen?.name ?? "", cascade: pins.length % 8 }]);
     }
 

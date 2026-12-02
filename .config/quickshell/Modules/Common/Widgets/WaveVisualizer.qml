@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -37,10 +39,10 @@ Canvas { // Visualizer
         // Smoothing: simple moving average (optional)
         var smoothWindow = root.smoothing; // adjust for more/less smoothing
         root.smoothPoints = [];
-        for (var i = 0; i < n; ++i) {
-            var sum = 0, count = 0;
-            for (var j = -smoothWindow; j <= smoothWindow; ++j) {
-                var idx = Math.max(0, Math.min(n - 1, i + j));
+        for (let i = 0; i < n; ++i) {
+            let sum = 0, count = 0;
+            for (let j = -smoothWindow; j <= smoothWindow; ++j) {
+                const idx = Math.max(0, Math.min(n - 1, i + j));
                 sum += points[idx];
                 count++;
             }
@@ -50,9 +52,9 @@ Canvas { // Visualizer
 
         ctx.beginPath();
         ctx.moveTo(0, h);
-        for (var i = 0; i < n; ++i) {
-            var x = i * w / (n - 1);
-            var y = h - (root.smoothPoints[i] / maxVal) * h;
+        for (let i = 0; i < n; ++i) {
+            const x = i * w / (n - 1);
+            const y = h - (root.smoothPoints[i] / maxVal) * h;
             ctx.lineTo(x, y);
         }
         ctx.lineTo(w, h);

@@ -19,11 +19,11 @@ GroupButton {
     contentItem: MaterialSymbol {
         anchors.centerIn: parent
         iconSize: Appearance.font.pixelSize.larger
-        fill: toggled ? 1 : 0
-        color: toggled ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer1
+        fill: button.toggled ? 1 : 0
+        color: button.toggled ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer1
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        text: buttonIcon
+        text: button.buttonIcon
 
         Behavior on color {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)

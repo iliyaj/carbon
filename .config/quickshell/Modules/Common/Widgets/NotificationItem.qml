@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Services
 import qs.Modules.Common.Functions
@@ -9,11 +11,12 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Services.Notifications
 
 Item { // Notification item area
     id: root
+    required property int index
     property var notificationObject
     // Preserve display data while ListView finishes removing an invalidated model row.
     property var notificationData: ({
@@ -64,7 +67,7 @@ Item { // Notification item area
     property var qmlParent: root.ListView.view
     property var parentDragIndex: qmlParent?.dragIndex ?? -1
     property var parentDragDistance: qmlParent?.dragDistance ?? 0
-    property var dragIndexDiff: Math.abs(parentDragIndex - index)
+    property var dragIndexDiff: Math.abs(parentDragIndex - root.index)
     property real xOffset: dragIndexDiff == 0 ? Math.max(0, parentDragDistance) :
         parentDragDistance > dragConfirmThreshold ? 0 :
         dragIndexDiff == 1 ? Math.max(0, parentDragDistance * 0.3) :
@@ -169,7 +172,7 @@ Item { // Notification item area
             easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
         }
         onFinished: () => {
-            Notifications.discardNotification(notificationData.id);
+            Notifications.discardNotification(root.notificationData.id);
         }
     }
 
@@ -177,7 +180,7 @@ Item { // Notification item area
         id: dragManager
         anchors.fill: root
         anchors.leftMargin: root.expanded ? -notificationIcon.implicitWidth : 0
-        interactive: expanded && !onlyNotification
+        interactive: root.expanded && !root.onlyNotification
         automaticallyReset: false
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton
 
@@ -209,14 +212,14 @@ Item { // Notification item area
 
     NotificationAppIcon { // App icon
         id: notificationIcon
-        opacity: (!onlyNotification && notificationData.image != "" && expanded) ? 1 : 0
+        opacity: (!root.onlyNotification && root.notificationData.image != "" && root.expanded) ? 1 : 0
         visible: opacity > 0
 
         Behavior on opacity {
             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
         }
 
-        image: notificationData.image
+        image: root.notificationData.image
         anchors.right: background.left
         anchors.top: background.top
         anchors.rightMargin: 10
@@ -238,19 +241,19 @@ Item { // Notification item area
             }
         }
 
-        color: (expanded && !onlyNotification) ?
+        color: (root.expanded && !root.onlyNotification) ?
             root.isCritical ?
                 ColorUtils.mix(Appearance.colors.colSecondaryContainer, Appearance.colors.colLayer2, 0.35) :
                 (Appearance.colors.colSurfaceContainerHigh) :
             ColorUtils.transparentize(Appearance.colors.colSurfaceContainerHighest)
 
-        implicitHeight: expanded ? (contentColumn.implicitHeight + padding * 2) :
-            (onlyNotification ? notificationBodyText.implicitHeight : summaryRow.implicitHeight)
+        implicitHeight: root.expanded ? (contentColumn.implicitHeight + root.padding * 2) :
+            (root.onlyNotification ? notificationBodyText.implicitHeight : summaryRow.implicitHeight)
 
         ColumnLayout { // Content column
             id: contentColumn
             anchors.fill: parent
-            anchors.margins: expanded ? root.padding : 0
+            anchors.margins: root.expanded ? root.padding : 0
             spacing: 3
 
             Behavior on anchors.margins {
@@ -288,7 +291,7 @@ Item { // Notification item area
                     maximumLineCount: 1
                     textFormat: Text.StyledText
                     text: {
-                        return processNotificationBody(notificationData.body, notificationData.appName || notificationData.summary).replace(/\n/g, "<br/>")
+                        return root.processNotificationBody(root.notificationData.body, root.notificationData.appName || root.notificationData.summary).replace(/\n/g, "<br/>")
                     }
                 }
             }
@@ -317,12 +320,12 @@ Item { // Notification item area
                     text: {
                         const availableWidth = Math.max(1, background.width - root.padding * 2);
                         return `<style>img{max-width:${availableWidth}px;}</style>` +
-                               `${processNotificationBody(messageText, notificationData.appName || notificationData.summary).replace(/\n/g, "<br/>")}`
+                               `${root.processNotificationBody(messageText, root.notificationData.appName || root.notificationData.summary).replace(/\n/g, "<br/>")}`
                     }
 
                     onLinkActivated: (link) => {
                         Qt.openUrlExternally(link)
-                        Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
+                        HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
                     }
 
                     PointingHandLinkHover {}
@@ -334,7 +337,7 @@ Item { // Notification item area
                     Layout.fillWidth: true
                     implicitHeight: actionRowLayout.implicitHeight
                     contentWidth: actionRowLayout.implicitWidth
-                    clip: !onlyNotification
+                    clip: !root.onlyNotification
 
                     RowLayout {
                         id: actionRowLayout
@@ -343,7 +346,7 @@ Item { // Notification item area
                         NotificationActionButton {
                             Layout.fillWidth: true
                             buttonText: qsTr("Close")
-                            urgency: notificationData.urgency
+                            urgency: root.notificationData.urgency
                             implicitWidth: (root.visibleActions.length == 0) ?
                                 ((actionsFlickable.width - actionRowLayout.spacing * (root.fillerButtonCount - 1)) / root.fillerButtonCount) :
                                 (contentItem.implicitWidth + leftPadding + rightPadding)
@@ -364,7 +367,7 @@ Item { // Notification item area
                         NotificationActionButton { // Annotate screenshot
                             visible: root.isScreenshot
                             Layout.fillWidth: true
-                            urgency: notificationData.urgency
+                            urgency: root.notificationData.urgency
                             implicitWidth: (root.visibleActions.length == 0) ?
                                 ((actionsFlickable.width - actionRowLayout.spacing * (root.fillerButtonCount - 1)) / root.fillerButtonCount) :
                                 (contentItem.implicitWidth + leftPadding + rightPadding)
@@ -383,26 +386,27 @@ Item { // Notification item area
                         Repeater {
                             id: actionRepeater
                             model: root.visibleActions
-                            NotificationActionButton {
+                            delegate: NotificationActionButton {
+                                required property var modelData
                                 Layout.fillWidth: true
                                 buttonText: modelData.text
-                                urgency: notificationData.urgency
+                                urgency: root.notificationData.urgency
                                 onClicked: {
-                                    Notifications.attemptInvokeAction(notificationData.id, modelData.identifier);
+                                    Notifications.attemptInvokeAction(root.notificationData.id, modelData.identifier);
                                 }
                             }
                         }
 
                         NotificationActionButton {
                             Layout.fillWidth: true
-                            urgency: notificationData.urgency
+                            urgency: root.notificationData.urgency
                             implicitWidth: (root.visibleActions.length == 0) ?
                                 ((actionsFlickable.width - actionRowLayout.spacing * (root.fillerButtonCount - 1)) / root.fillerButtonCount) :
                                 (contentItem.implicitWidth + leftPadding + rightPadding)
 
                             onClicked: {
                                 Quickshell.clipboardText = root.isScreenshot ? root.screenshotPath
-                                    : StringUtils.stripHtml(notificationData.body)
+                                    : StringUtils.stripHtml(root.notificationData.body)
                                 copyIcon.text = "inventory"
                                 copyIconTimer.restart()
                             }

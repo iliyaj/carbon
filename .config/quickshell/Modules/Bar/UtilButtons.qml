@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Services.Pipewire
 
 Item {
@@ -75,7 +75,7 @@ Item {
             visible: ConfigOptions.bar.utilButtons.showFileManager
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
-                onClicked: Hyprland.dispatch("hl.dsp.exec_cmd([[dolphin]])")
+                onClicked: HyprlandApi.Hyprland.dispatch("hl.dsp.exec_cmd([[dolphin]])")
                 MaterialSymbol {
                     horizontalAlignment: Qt.AlignHCenter
                     fill: 0
@@ -91,7 +91,7 @@ Item {
             visible: ConfigOptions.bar.utilButtons.showClipboard
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
-                onClicked: Hyprland.dispatch("hl.dsp.global([[quickshell:overviewClipboardToggle]])")
+                onClicked: HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:overviewClipboardToggle]])")
                 MaterialSymbol {
                     horizontalAlignment: Qt.AlignHCenter
                     fill: 0
@@ -107,7 +107,7 @@ Item {
             visible: ConfigOptions.bar.utilButtons.showColorPicker
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
-                onClicked: Hyprland.dispatch("hl.dsp.exec_cmd([[hyprpicker -a]])")
+                onClicked: HyprlandApi.Hyprland.dispatch("hl.dsp.exec_cmd([[hyprpicker -a]])")
                 MaterialSymbol {
                     horizontalAlignment: Qt.AlignHCenter
                     fill: 1
@@ -123,7 +123,7 @@ Item {
             visible: ConfigOptions.bar.utilButtons.showKeyboardToggle
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
-                onClicked: Hyprland.dispatch("hl.dsp.global([[quickshell:oskToggle]])")
+                onClicked: HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:oskToggle]])")
                 MaterialSymbol {
                     horizontalAlignment: Qt.AlignHCenter
                     fill: 0
@@ -143,7 +143,7 @@ Item {
             onActiveChanged: active ? MicLevel.subscribe() : MicLevel.unsubscribe()
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
-                onClicked: Hyprland.dispatch("hl.dsp.exec_cmd([[wpctl set-mute @DEFAULT_SOURCE@ toggle]])")
+                onClicked: HyprlandApi.Hyprland.dispatch("hl.dsp.exec_cmd([[wpctl set-mute @DEFAULT_SOURCE@ toggle]])")
                 Item {
                     property real ringGap: 12 // breathing room between icon and ring
 

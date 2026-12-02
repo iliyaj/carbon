@@ -12,7 +12,7 @@ import Quickshell.Services.Pipewire
 Item {
     id: root
     required property PwNode node;
-	PwObjectTracker { objects: [ node ] }
+	PwObjectTracker { objects: [ root.node ] }
 
     implicitHeight: rowLayout.implicitHeight
 

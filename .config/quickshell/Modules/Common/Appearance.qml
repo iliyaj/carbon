@@ -100,64 +100,64 @@ Singleton {
     }
 
     colors: QtObject {
-        property color colSubtext: m3colors.m3outline
-        property color colLayer0: ColorUtils.transparentize(m3colors.m3background, root.transparency)
-        property color colOnLayer0: m3colors.m3onBackground
+        property color colSubtext: root.m3colors.m3outline
+        property color colLayer0: ColorUtils.transparentize(root.m3colors.m3background, root.transparency)
+        property color colOnLayer0: root.m3colors.m3onBackground
         property color colLayer0Hover: ColorUtils.transparentize(ColorUtils.mix(colLayer0, colOnLayer0, 0.9, root.contentTransparency))
         property color colLayer0Active: ColorUtils.transparentize(ColorUtils.mix(colLayer0, colOnLayer0, 0.8, root.contentTransparency))
-        property color colLayer1: ColorUtils.transparentize(ColorUtils.mix(m3colors.m3surfaceContainerLow, m3colors.m3background, 0.8), root.contentTransparency);
-        property color colOnLayer1: m3colors.m3onSurfaceVariant;
+        property color colLayer1: ColorUtils.transparentize(ColorUtils.mix(root.m3colors.m3surfaceContainerLow, root.m3colors.m3background, 0.8), root.contentTransparency);
+        property color colOnLayer1: root.m3colors.m3onSurfaceVariant;
         property color colOnLayer1Inactive: ColorUtils.mix(colOnLayer1, colLayer1, 0.45);
-        property color colLayer2: ColorUtils.transparentize(ColorUtils.mix(m3colors.m3surfaceContainer, m3colors.m3surfaceContainerHigh, 0.1), root.contentTransparency)
-        property color colOnLayer2: m3colors.m3onSurface;
-        property color colOnLayer2Disabled: ColorUtils.mix(colOnLayer2, m3colors.m3background, 0.4);
-        property color colLayer3: ColorUtils.transparentize(ColorUtils.mix(m3colors.m3surfaceContainerHigh, m3colors.m3onSurface, 0.96), root.contentTransparency)
-        property color colOnLayer3: m3colors.m3onSurface;
+        property color colLayer2: ColorUtils.transparentize(ColorUtils.mix(root.m3colors.m3surfaceContainer, root.m3colors.m3surfaceContainerHigh, 0.1), root.contentTransparency)
+        property color colOnLayer2: root.m3colors.m3onSurface;
+        property color colOnLayer2Disabled: ColorUtils.mix(colOnLayer2, root.m3colors.m3background, 0.4);
+        property color colLayer3: ColorUtils.transparentize(ColorUtils.mix(root.m3colors.m3surfaceContainerHigh, root.m3colors.m3onSurface, 0.96), root.contentTransparency)
+        property color colOnLayer3: root.m3colors.m3onSurface;
         property color colLayer1Hover: ColorUtils.transparentize(ColorUtils.mix(colLayer1, colOnLayer1, 0.92), root.contentTransparency)
         property color colLayer1Active: ColorUtils.transparentize(ColorUtils.mix(colLayer1, colOnLayer1, 0.85), root.contentTransparency);
         property color colLayer2Hover: ColorUtils.transparentize(ColorUtils.mix(colLayer2, colOnLayer2, 0.90), root.contentTransparency)
         property color colLayer2Active: ColorUtils.transparentize(ColorUtils.mix(colLayer2, colOnLayer2, 0.80), root.contentTransparency);
-        property color colLayer2Disabled: ColorUtils.transparentize(ColorUtils.mix(colLayer2, m3colors.m3background, 0.8), root.contentTransparency);
+        property color colLayer2Disabled: ColorUtils.transparentize(ColorUtils.mix(colLayer2, root.m3colors.m3background, 0.8), root.contentTransparency);
         property color colLayer3Hover: ColorUtils.transparentize(ColorUtils.mix(colLayer3, colOnLayer3, 0.90), root.contentTransparency)
         property color colLayer3Active: ColorUtils.transparentize(ColorUtils.mix(colLayer3, colOnLayer3, 0.80), root.contentTransparency);
-        property color colPrimary: m3colors.m3primary
-        property color colOnPrimary: m3colors.m3onPrimary
-        property color colPrimaryHover: ColorUtils.mix(colors.colPrimary, colLayer1Hover, 0.87)
-        property color colPrimaryActive: ColorUtils.mix(colors.colPrimary, colLayer1Active, 0.7)
-        property color colPrimaryContainer: m3colors.m3primaryContainer
-        property color colPrimaryContainerHover: ColorUtils.mix(colors.colPrimaryContainer, colLayer1Hover, 0.7)
-        property color colPrimaryContainerActive: ColorUtils.mix(colors.colPrimaryContainer, colLayer1Active, 0.6)
-        property color colOnPrimaryContainer: m3colors.m3onPrimaryContainer
-        property color colSecondary: m3colors.m3secondary
-        property color colSecondaryHover: ColorUtils.mix(m3colors.m3secondary, colLayer1Hover, 0.85)
-        property color colSecondaryActive: ColorUtils.mix(m3colors.m3secondary, colLayer1Active, 0.4)
-        property color colSecondaryContainer: m3colors.m3secondaryContainer
-        property color colSecondaryContainerHover: ColorUtils.mix(m3colors.m3secondaryContainer, colLayer1Hover, 0.6)
-        property color colSecondaryContainerActive: ColorUtils.mix(m3colors.m3secondaryContainer, colLayer1Active, 0.54)
-        property color colOnSecondaryContainer: m3colors.m3onSecondaryContainer
-        property color colSurfaceContainerLow: ColorUtils.transparentize(m3colors.m3surfaceContainerLow, root.contentTransparency)
-        property color colSurfaceContainer: ColorUtils.transparentize(m3colors.m3surfaceContainer, root.contentTransparency)
-        property color colSurfaceContainerHigh: ColorUtils.transparentize(m3colors.m3surfaceContainerHigh, root.contentTransparency)
-        property color colSurfaceContainerHighest: ColorUtils.transparentize(m3colors.m3surfaceContainerHighest, root.contentTransparency)
-        property color colSurfaceContainerHighestHover: ColorUtils.mix(m3colors.m3surfaceContainerHighest, m3colors.m3onSurface, 0.95)
-        property color colSurfaceContainerHighestActive: ColorUtils.mix(m3colors.m3surfaceContainerHighest, m3colors.m3onSurface, 0.85)
-        property color colTooltip: m3colors.darkmode ? ColorUtils.mix(m3colors.m3background, "#3C4043", 0.5) : "#3C4043" // m3colors.m3inverseSurface in the specs, but the m3 website actually uses #3C4043
+        property color colPrimary: root.m3colors.m3primary
+        property color colOnPrimary: root.m3colors.m3onPrimary
+        property color colPrimaryHover: ColorUtils.mix(root.colors.colPrimary, colLayer1Hover, 0.87)
+        property color colPrimaryActive: ColorUtils.mix(root.colors.colPrimary, colLayer1Active, 0.7)
+        property color colPrimaryContainer: root.m3colors.m3primaryContainer
+        property color colPrimaryContainerHover: ColorUtils.mix(root.colors.colPrimaryContainer, colLayer1Hover, 0.7)
+        property color colPrimaryContainerActive: ColorUtils.mix(root.colors.colPrimaryContainer, colLayer1Active, 0.6)
+        property color colOnPrimaryContainer: root.m3colors.m3onPrimaryContainer
+        property color colSecondary: root.m3colors.m3secondary
+        property color colSecondaryHover: ColorUtils.mix(root.m3colors.m3secondary, colLayer1Hover, 0.85)
+        property color colSecondaryActive: ColorUtils.mix(root.m3colors.m3secondary, colLayer1Active, 0.4)
+        property color colSecondaryContainer: root.m3colors.m3secondaryContainer
+        property color colSecondaryContainerHover: ColorUtils.mix(root.m3colors.m3secondaryContainer, colLayer1Hover, 0.6)
+        property color colSecondaryContainerActive: ColorUtils.mix(root.m3colors.m3secondaryContainer, colLayer1Active, 0.54)
+        property color colOnSecondaryContainer: root.m3colors.m3onSecondaryContainer
+        property color colSurfaceContainerLow: ColorUtils.transparentize(root.m3colors.m3surfaceContainerLow, root.contentTransparency)
+        property color colSurfaceContainer: ColorUtils.transparentize(root.m3colors.m3surfaceContainer, root.contentTransparency)
+        property color colSurfaceContainerHigh: ColorUtils.transparentize(root.m3colors.m3surfaceContainerHigh, root.contentTransparency)
+        property color colSurfaceContainerHighest: ColorUtils.transparentize(root.m3colors.m3surfaceContainerHighest, root.contentTransparency)
+        property color colSurfaceContainerHighestHover: ColorUtils.mix(root.m3colors.m3surfaceContainerHighest, root.m3colors.m3onSurface, 0.95)
+        property color colSurfaceContainerHighestActive: ColorUtils.mix(root.m3colors.m3surfaceContainerHighest, root.m3colors.m3onSurface, 0.85)
+        property color colTooltip: root.m3colors.darkmode ? ColorUtils.mix(root.m3colors.m3background, "#3C4043", 0.5) : "#3C4043" // m3colors.m3inverseSurface in the specs, but the m3 website actually uses #3C4043
         property color colOnTooltip: "#F8F9FA" // m3colors.m3inverseOnSurface in the specs, but the m3 website actually uses this color
-        property color colScrim: ColorUtils.transparentize(m3colors.m3scrim, 0.5)
-        property color colShadow: ColorUtils.transparentize(m3colors.m3shadow, 0.7)
-        property color colOutlineVariant: m3colors.m3outlineVariant
+        property color colScrim: ColorUtils.transparentize(root.m3colors.m3scrim, 0.5)
+        property color colShadow: ColorUtils.transparentize(root.m3colors.m3shadow, 0.7)
+        property color colOutlineVariant: root.m3colors.m3outlineVariant
         property color colResourceNormalFixed: "#34C759"
         property color colResourceNeutralFixed: "#FFFFFF"
         property color colResourceWarningFixed: "#FFCC0A"
         property color colResourceCriticalFixed: "#FF3B30"
-        property color colResourceNormal: root.themedResourceColors ? m3colors.m3primary : colResourceNormalFixed
-        property color colOnResourceNormal: root.themedResourceColors ? ColorUtils.contrastText(colResourceNormal, m3colors.m3surface, m3colors.m3onSurface) : "#FFFFFF"
-        property color colResourceNeutral: root.themedResourceColors ? m3colors.m3onSurface : colResourceNeutralFixed
-        property color colOnResourceNeutral: root.themedResourceColors ? m3colors.m3surface : "#1B1B1B"
-        property color colResourceWarning: root.themedResourceColors ? ColorUtils.mix(m3colors.m3error, m3colors.m3primary, 0.5) : colResourceWarningFixed
-        property color colOnResourceWarning: root.themedResourceColors ? ColorUtils.contrastText(colResourceWarning, m3colors.m3surface, m3colors.m3onSurface) : "#1B1B1B"
-        property color colResourceCritical: root.themedResourceColors ? m3colors.m3error : colResourceCriticalFixed
-        property color colOnResourceCritical: root.themedResourceColors ? ColorUtils.contrastText(colResourceCritical, m3colors.m3surface, m3colors.m3onSurface) : "#FFFFFF"
+        property color colResourceNormal: root.themedResourceColors ? root.m3colors.m3primary : colResourceNormalFixed
+        property color colOnResourceNormal: root.themedResourceColors ? ColorUtils.contrastText(colResourceNormal, root.m3colors.m3surface, root.m3colors.m3onSurface) : "#FFFFFF"
+        property color colResourceNeutral: root.themedResourceColors ? root.m3colors.m3onSurface : colResourceNeutralFixed
+        property color colOnResourceNeutral: root.themedResourceColors ? root.m3colors.m3surface : "#1B1B1B"
+        property color colResourceWarning: root.themedResourceColors ? ColorUtils.mix(root.m3colors.m3error, root.m3colors.m3primary, 0.5) : colResourceWarningFixed
+        property color colOnResourceWarning: root.themedResourceColors ? ColorUtils.contrastText(colResourceWarning, root.m3colors.m3surface, root.m3colors.m3onSurface) : "#1B1B1B"
+        property color colResourceCritical: root.themedResourceColors ? root.m3colors.m3error : colResourceCriticalFixed
+        property color colOnResourceCritical: root.themedResourceColors ? ColorUtils.contrastText(colResourceCritical, root.m3colors.m3surface, root.m3colors.m3onSurface) : "#FFFFFF"
     }
 
     rounding: QtObject {
@@ -224,9 +224,9 @@ Singleton {
 
     animation: QtObject {
         property QtObject elementMove: QtObject {
-            property int duration: animationCurves.expressiveDefaultSpatialDuration
+            property int duration: root.animationCurves.expressiveDefaultSpatialDuration
             property int type: Easing.BezierSpline
-            property list<real> bezierCurve: animationCurves.expressiveDefaultSpatial
+            property list<real> bezierCurve: root.animationCurves.expressiveDefaultSpatial
             property int velocity: 650
             property Component numberAnimation: Component {
                 NumberAnimation {
@@ -246,7 +246,7 @@ Singleton {
         property QtObject elementMoveEnter: QtObject {
             property int duration: 400
             property int type: Easing.BezierSpline
-            property list<real> bezierCurve: animationCurves.emphasizedDecel
+            property list<real> bezierCurve: root.animationCurves.emphasizedDecel
             property int velocity: 650
             property Component numberAnimation: Component {
                 NumberAnimation {
@@ -259,7 +259,7 @@ Singleton {
         property QtObject elementMoveExit: QtObject {
             property int duration: 200
             property int type: Easing.BezierSpline
-            property list<real> bezierCurve: animationCurves.emphasizedAccel
+            property list<real> bezierCurve: root.animationCurves.emphasizedAccel
             property int velocity: 650
             property Component numberAnimation: Component {
                 NumberAnimation {
@@ -270,9 +270,9 @@ Singleton {
             }
         }
         property QtObject elementMoveFast: QtObject {
-            property int duration: animationCurves.expressiveEffectsDuration
+            property int duration: root.animationCurves.expressiveEffectsDuration
             property int type: Easing.BezierSpline
-            property list<real> bezierCurve: animationCurves.expressiveEffects
+            property list<real> bezierCurve: root.animationCurves.expressiveEffects
             property int velocity: 850
             property Component colorAnimation: Component { ColorAnimation {
                 duration: root.animation.elementMoveFast.duration
@@ -289,7 +289,7 @@ Singleton {
         property QtObject clickBounce: QtObject {
             property int duration: 200
             property int type: Easing.BezierSpline
-            property list<real> bezierCurve: animationCurves.expressiveFastSpatial
+            property list<real> bezierCurve: root.animationCurves.expressiveFastSpatial
             property int velocity: 850
             property Component numberAnimation: Component { NumberAnimation {
                     duration: root.animation.clickBounce.duration
@@ -300,7 +300,7 @@ Singleton {
         property QtObject scroll: QtObject {
             property int duration: 400
             property int type: Easing.BezierSpline
-            property list<real> bezierCurve: animationCurves.standardDecel
+            property list<real> bezierCurve: root.animationCurves.standardDecel
         }
         property QtObject menuDecel: QtObject {
             property int duration: 350

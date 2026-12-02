@@ -10,6 +10,7 @@ import Quickshell.Io
  * Simple polled RAM usage service.
  */
 Singleton {
+    id: root
     property double memoryTotal: 1
     property double memoryFree: 1
     property double memoryUsed: memoryTotal - memoryFree
@@ -25,8 +26,8 @@ Singleton {
 
             // Parse memory usage
             const textMeminfo = fileMeminfo.text()
-            memoryTotal = Number(textMeminfo.match(/MemTotal: *(\d+)/)?.[1] ?? 1)
-            memoryFree = Number(textMeminfo.match(/MemAvailable: *(\d+)/)?.[1] ?? 0)
+            root.memoryTotal = Number(textMeminfo.match(/MemTotal: *(\d+)/)?.[1] ?? 1)
+            root.memoryFree = Number(textMeminfo.match(/MemAvailable: *(\d+)/)?.[1] ?? 0)
 
             interval = ConfigOptions?.resources?.updateInterval ?? 3000
         }

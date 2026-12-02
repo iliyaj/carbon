@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
@@ -8,7 +10,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Services.UPower
 
 Scope {
@@ -62,7 +64,7 @@ Scope {
         PanelWindow { // Window
             id: windowRoot
             required property var modelData
-            readonly property HyprlandMonitor monitor: Hyprland.monitorFor(modelData)
+            readonly property HyprlandApi.HyprlandMonitor monitor: HyprlandApi.Hyprland.monitorFor(modelData)
             // Windows already cover the bottom layer, so only a fullscreen client on this screen needs hiding
             readonly property bool coveredByFullscreen: HyprlandData.windowList.some(window =>
                 window.fullscreen > 0
@@ -85,9 +87,11 @@ Scope {
                 right: true
             }
             color: "transparent"
-            HyprlandWindow.visibleMask: Region {
+            readonly property Region widgetMask: Region {
                 item: widgetBackground
             }
+            // The linter misses the HyprlandWindow re-export in Quickshell's type metadata.
+            HyprlandApi.HyprlandWindow.visibleMask: windowRoot.widgetMask // qmllint disable unqualified
 
             Rectangle {
                 id: widgetBackground
@@ -100,8 +104,8 @@ Scope {
                 anchors {
                     left: parent.left
                     top: parent.top
-                    leftMargin: (root.effectiveCenterX / monitor.scale - implicitWidth / 2)
-                    topMargin: (root.effectiveCenterY / monitor.scale - implicitHeight / 2)
+                    leftMargin: (root.effectiveCenterX / windowRoot.monitor.scale - implicitWidth / 2)
+                    topMargin: (root.effectiveCenterY / windowRoot.monitor.scale - implicitHeight / 2)
                     Behavior on leftMargin {
                         animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
                     }

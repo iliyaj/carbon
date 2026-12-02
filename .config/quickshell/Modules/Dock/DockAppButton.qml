@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -32,31 +34,33 @@ DockButton {
     implicitWidth: isSeparator ? 1 : implicitHeight - topInset - bottomInset
 
     Loader {
-        active: isSeparator
+        active: root.isSeparator
         anchors {
             fill: parent
-            topMargin: Appearance.sizes.hyprlandGapsOut + dockRow.padding + Appearance.rounding.normal
-            bottomMargin: Appearance.sizes.hyprlandGapsOut + dockRow.padding + Appearance.rounding.normal
+            topMargin: Appearance.sizes.hyprlandGapsOut + root.dockPadding + Appearance.rounding.normal
+            bottomMargin: Appearance.sizes.hyprlandGapsOut + root.dockPadding + Appearance.rounding.normal
         }
-        sourceComponent: DockSeparator {}
+        sourceComponent: DockSeparator {
+            dockPadding: root.dockPadding
+        }
     }
 
     Loader {
         anchors.fill: parent
-        active: appToplevel.toplevels.length > 0
+        active: root.appToplevel.toplevels.length > 0
         sourceComponent: MouseArea {
             id: mouseArea
             anchors.fill: parent
             hoverEnabled: true
             acceptedButtons: Qt.NoButton
             onEntered: {
-                appListRoot.lastHoveredButton = root
-                appListRoot.buttonHovered = true
-                lastFocused = appToplevel.toplevels.length - 1
+                root.appListRoot.lastHoveredButton = root
+                root.appListRoot.buttonHovered = true
+                root.lastFocused = root.appToplevel.toplevels.length - 1
             }
             onExited: {
-                if (appListRoot.lastHoveredButton === root) {
-                    appListRoot.buttonHovered = false
+                if (root.appListRoot.lastHoveredButton === root) {
+                    root.appListRoot.buttonHovered = false
                 }
             }
         }
@@ -76,7 +80,7 @@ DockButton {
     }
 
     contentItem: Loader {
-        active: !isSeparator
+        active: !root.isSeparator
         sourceComponent: Item {
             anchors.centerIn: parent
 
@@ -89,7 +93,7 @@ DockButton {
                 }
                 active: !root.isSeparator
                 sourceComponent: IconImage {
-                    source: Quickshell.iconPath(AppSearch.guessIcon(appToplevel.appId), "image-missing")
+                    source: Quickshell.iconPath(AppSearch.guessIcon(root.appToplevel.appId), "image-missing")
                     implicitSize: root.iconSize
                 }
             }
@@ -102,11 +106,11 @@ DockButton {
                     horizontalCenter: parent.horizontalCenter
                 }
                 Repeater {
-                    model: Math.min(appToplevel.toplevels.length, 3)
+                    model: Math.min(root.appToplevel.toplevels.length, 3)
                     delegate: Rectangle {
                         required property int index
                         radius: Appearance.rounding.full
-                        implicitWidth: (appToplevel.toplevels.length <= 3) ?
+                        implicitWidth: (root.appToplevel.toplevels.length <= 3) ?
                             root.countDotWidth : root.countDotHeight // Circles when too many
                         implicitHeight: root.countDotHeight
                         color: index === root.activeToplevelIndex ? Appearance.colors.colPrimary : ColorUtils.transparentize(Appearance.colors.colOnLayer0, 0.7)

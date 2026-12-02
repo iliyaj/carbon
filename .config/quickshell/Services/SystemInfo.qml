@@ -33,25 +33,25 @@ Singleton {
             // Extract the friendly name (PRETTY_NAME field, fallback to NAME)
             const prettyNameMatch = textOsRelease.match(/^PRETTY_NAME="(.+?)"/m)
             const nameMatch = textOsRelease.match(/^NAME="(.+?)"/m)
-            distroName = prettyNameMatch ? prettyNameMatch[1] : (nameMatch ? nameMatch[1].replace(/Linux/i, "").trim() : "Unknown")
+            root.distroName = prettyNameMatch ? prettyNameMatch[1] : (nameMatch ? nameMatch[1].replace(/Linux/i, "").trim() : "Unknown")
 
             // Extract the ID (LOGO field, fallback to "unknown")
             const logoMatch = textOsRelease.match(/^LOGO=(.+)$/m)
-            distroId = logoMatch ? logoMatch[1].replace(/"/g, "") : "unknown"
+            root.distroId = logoMatch ? logoMatch[1].replace(/"/g, "") : "unknown"
 
             // Extract additional URLs and logo
             const homeUrlMatch = textOsRelease.match(/^HOME_URL="(.+?)"/m)
-            homeUrl = homeUrlMatch ? homeUrlMatch[1] : ""
+            root.homeUrl = homeUrlMatch ? homeUrlMatch[1] : ""
             const documentationUrlMatch = textOsRelease.match(/^DOCUMENTATION_URL="(.+?)"/m)
-            documentationUrl = documentationUrlMatch ? documentationUrlMatch[1] : ""
+            root.documentationUrl = documentationUrlMatch ? documentationUrlMatch[1] : ""
             const supportUrlMatch = textOsRelease.match(/^SUPPORT_URL="(.+?)"/m)
-            supportUrl = supportUrlMatch ? supportUrlMatch[1] : ""
+            root.supportUrl = supportUrlMatch ? supportUrlMatch[1] : ""
             const bugReportUrlMatch = textOsRelease.match(/^BUG_REPORT_URL="(.+?)"/m)
-            bugReportUrl = bugReportUrlMatch ? bugReportUrlMatch[1] : ""
+            root.bugReportUrl = bugReportUrlMatch ? bugReportUrlMatch[1] : ""
             const privacyPolicyUrlMatch = textOsRelease.match(/^PRIVACY_POLICY_URL="(.+?)"/m)
-            privacyPolicyUrl = privacyPolicyUrlMatch ? privacyPolicyUrlMatch[1] : ""
+            root.privacyPolicyUrl = privacyPolicyUrlMatch ? privacyPolicyUrlMatch[1] : ""
             const logoFieldMatch = textOsRelease.match(/^LOGO="?(.+?)"?$/m)
-            logo = logoFieldMatch ? logoFieldMatch[1] : ""
+            root.logo = logoFieldMatch ? logoFieldMatch[1] : ""
 
         }
     }

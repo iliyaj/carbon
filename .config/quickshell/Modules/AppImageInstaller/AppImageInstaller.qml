@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -195,6 +196,7 @@ Scope {
                     Repeater {
                         model: 3
                         Rectangle {
+                            required property int index
                             width: 8; height: 2; radius: 1
                             color: Qt.rgba(1, 1, 1, 0.2 + index * 0.2)
                             SequentialAnimation on opacity {

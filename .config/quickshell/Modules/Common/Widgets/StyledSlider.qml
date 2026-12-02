@@ -52,14 +52,14 @@ Slider {
 
     background: Item {
         anchors.verticalCenter: parent.verticalCenter
-        implicitHeight: trackHeight
+        implicitHeight: root.trackHeight
 
         // Fill left
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
             width: root.handleLimit * 2 + root.visualPosition * root.limitedHandleRangeWidth - (root.handleMargins + root.handleWidth / 2)
-            height: trackHeight
+            height: root.trackHeight
             color: root.highlightColor
             topLeftRadius: root.trackRadius
             bottomLeftRadius: root.trackRadius
@@ -72,7 +72,7 @@ Slider {
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
             width: root.handleLimit * 2 + (1 - root.visualPosition) * root.limitedHandleRangeWidth - (root.handleMargins + root.handleWidth / 2)
-            height: trackHeight
+            height: root.trackHeight
             color: root.trackColor
             topLeftRadius: root.unsharpenRadius
             bottomLeftRadius: root.unsharpenRadius

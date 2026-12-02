@@ -27,7 +27,7 @@ ListView {
     add: Transition {
         animations: [
             Appearance?.animation.elementMove.numberAnimation.createObject(this, {
-                properties: popin ? "opacity,scale" : "opacity",
+                properties: root.popin ? "opacity,scale" : "opacity",
                 from: 0,
                 to: 1,
             }),
@@ -40,7 +40,7 @@ ListView {
                 property: "y",
             }),
             Appearance?.animation.elementMove.numberAnimation.createObject(this, {
-                properties: popin ? "opacity,scale" : "opacity",
+                properties: root.popin ? "opacity,scale" : "opacity",
                 to: 1,
             }),
         ]

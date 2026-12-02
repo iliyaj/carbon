@@ -11,7 +11,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 FloatingWindow {
     id: root
@@ -65,7 +65,7 @@ FloatingWindow {
     visible: true
 
     readonly property real toolbarH: showOptions ? 176 : 124
-    readonly property var scr: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name)
+    readonly property var scr: Quickshell.screens.find(s => s.name === HyprlandApi.Hyprland.focusedMonitor?.name)
         ?? (Quickshell.screens.length > 0 ? Quickshell.screens[0] : null)
     readonly property real maxW: (scr?.width ?? 1920) * 0.9
     readonly property real maxH: (scr?.height ?? 1080) * 0.9

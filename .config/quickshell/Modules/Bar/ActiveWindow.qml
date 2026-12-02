@@ -3,12 +3,12 @@ import qs.Modules.Common.Widgets
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Wayland
-import Quickshell.Hyprland
+import Quickshell.Hyprland as HyprlandApi
 
 Item {
     id: root
     required property var bar
-    readonly property HyprlandMonitor monitor: Hyprland.monitorFor(bar.screen)
+    readonly property HyprlandApi.HyprlandMonitor monitor: HyprlandApi.Hyprland.monitorFor(root.bar.screen)
     readonly property Toplevel activeWindow: ToplevelManager.activeToplevel
 
     implicitWidth: colLayout.implicitWidth
@@ -34,7 +34,7 @@ Item {
             font.pixelSize: Appearance.font.pixelSize.small
             color: Appearance.colors.colOnLayer0
             elide: Text.ElideRight
-            text: root.activeWindow?.activated ? root.activeWindow?.title : `${qsTr("Workspace")} ${monitor.activeWorkspace?.id}`
+            text: root.activeWindow?.activated ? root.activeWindow?.title : `${qsTr("Workspace")} ${root.monitor.activeWorkspace?.id}`
         }
 
     }

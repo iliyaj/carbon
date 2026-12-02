@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -28,7 +30,7 @@ RippleButton {
             Loader {
                 id: materialIconLoader
                 anchors.centerIn: parent
-                active: !nerdIcon
+                active: !buttonWithIconRoot.nerdIcon
                 sourceComponent: MaterialSymbol {
                     text: buttonWithIconRoot.materialIcon
                     iconSize: Appearance.font.pixelSize.larger
@@ -39,7 +41,7 @@ RippleButton {
             Loader {
                 id: nerdIconLoader
                 anchors.centerIn: parent
-                active: nerdIcon
+                active: buttonWithIconRoot.nerdIcon
                 sourceComponent: StyledText {
                     text: buttonWithIconRoot.nerdIcon
                     font.pixelSize: Appearance.font.pixelSize.larger
