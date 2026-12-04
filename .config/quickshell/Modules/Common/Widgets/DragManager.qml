@@ -1,8 +1,4 @@
-import qs.Modules.Common
-import qs.Services
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
 
 /**
  * A convenience MouseArea for handling drag events.

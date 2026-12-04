@@ -1,6 +1,5 @@
 import qs.Modules.Common.Widgets
 import qs.Services
-import "../"
 
 QuickToggleButton {
     buttonIcon: "coffee"

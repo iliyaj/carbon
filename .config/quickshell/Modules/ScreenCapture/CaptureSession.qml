@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Modules.Common.Functions
 import qs.Services
 import "capture_geometry.js" as CaptureGeometry
 import QtQuick

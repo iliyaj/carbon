@@ -65,7 +65,7 @@ Singleton {
     }
 
     Process {
-        command: ["python3", `${Directories.scriptPath}/save-screenshot.py`, "--formats"]
+        command: ["python3", Directories.scriptPath + "/save-screenshot.py", "--formats"]
         running: true
         stdout: StdioCollector { id: formatResult }
         onExited: (exitCode, exitStatus) => {

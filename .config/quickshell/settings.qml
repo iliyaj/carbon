@@ -5,18 +5,13 @@
 // Adjust this to make the app smaller or larger
 //@ pragma Env QT_SCALE_FACTOR=1
 
-import Qt5Compat.GraphicalEffects
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
-import Quickshell
-import Quickshell.Io
-import Quickshell.Hyprland
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Modules.Settings
 import qs.Modules.Common.Functions
 
 ApplicationWindow {

@@ -1,12 +1,9 @@
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.Common.Functions
-import Qt5Compat.GraphicalEffects
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell.Io
-import Quickshell.Widgets
 
 /**
  * Material 3 button with expressive bounciness.

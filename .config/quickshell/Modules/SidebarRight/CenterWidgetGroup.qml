@@ -2,16 +2,13 @@ pragma ComponentBehavior: Bound
 
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Services
 import qs.Modules.SidebarRight.Batteries
-import "./Calendar"
 import "./Notifications"
 import "./VolumeMixer"
 import Qt5Compat.GraphicalEffects
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell
 
 Rectangle {
     id: root

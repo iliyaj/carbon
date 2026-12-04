@@ -5,9 +5,7 @@ import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.Common.Functions
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland as HyprlandApi

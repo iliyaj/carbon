@@ -3,10 +3,8 @@ pragma ComponentBehavior: Bound
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Modules.Common.Functions
 import "./Translator/"
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -60,10 +58,8 @@ Item {
 
     Process {
         id: translateProc
-        command: ["bash", "-c", `trans -no-theme -no-bidi`
-            + ` -source '${StringUtils.shellSingleQuoteEscape(root.sourceLanguage)}'`
-            + ` -target '${StringUtils.shellSingleQuoteEscape(root.targetLanguage)}'`
-            + ` -no-ansi '${StringUtils.shellSingleQuoteEscape(root.inputField.text.trim())}'`]
+        command: ["trans", "-no-theme", "-no-bidi", "-source", root.sourceLanguage,
+            "-target", root.targetLanguage, "-no-ansi", root.inputField.text.trim()]
         property string buffer: ""
         stdout: SplitParser {
             onRead: data => {

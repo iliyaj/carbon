@@ -5,9 +5,6 @@ import qs.Modules.Common.Functions
 import qs.Modules.Common
 import QtQuick
 import Quickshell
-import Quickshell.Io
-import Quickshell.Hyprland
-import Qt.labs.platform
 
 /**
  * Renders LaTeX snippets with MicroTeX.
@@ -54,13 +51,14 @@ Singleton {
         // console.log(`[LatexRenderer] Rendering expression: ${expression} with hash: ${hash}`)
         // console.log(`                to file: ${imagePath}`)
         // console.log(`                with command: cd ${microtexBinaryDir} && ./${microtexBinaryName} -headless -input=${StringUtils.shellSingleQuoteEscape(expression)} -output=${imagePath} -textsize=${Appearance.font.pixelSize.normal} -padding=${renderPadding} -background=${Appearance.m3colors.m3tertiary} -foreground=${Appearance.m3colors.m3onTertiary} -maxwidth=0.85`)
+        const escapedExpression = StringUtils.shellSingleQuoteEscape(StringUtils.escapeBackslashes(expression))
         const processQml = `
             import Quickshell.Io
             Process {
                 id: microtexProcess${hash}
                 running: true
                 command: [ "bash", "-c",
-                    "cd ${root.microtexBinaryDir} && ./${root.microtexBinaryName} -headless '-input=${StringUtils.shellSingleQuoteEscape(StringUtils.escapeBackslashes(expression))}' "
+                    "cd ${root.microtexBinaryDir} && ./${root.microtexBinaryName} -headless '-input=${escapedExpression}' "
                     + "'-output=${imagePath}' "
                     + "'-textsize=${Appearance.font.pixelSize.normal}' "
                     + "'-padding=${renderPadding}' "

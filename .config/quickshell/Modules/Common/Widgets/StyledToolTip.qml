@@ -2,7 +2,6 @@ import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 
 ToolTip {
     id: root

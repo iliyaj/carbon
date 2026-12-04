@@ -4,7 +4,6 @@ import qs.Services
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Io
 import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Services.Pipewire
 

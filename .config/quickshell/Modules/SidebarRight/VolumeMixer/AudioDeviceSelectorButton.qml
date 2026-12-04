@@ -1,11 +1,7 @@
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Services
-import Qt5Compat.GraphicalEffects
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell.Widgets
 import Quickshell.Services.Pipewire
 
 GroupButton {

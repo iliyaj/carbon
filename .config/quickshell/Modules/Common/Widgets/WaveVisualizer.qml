@@ -1,15 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import qs.Modules.Common
-import qs.Modules.Common.Widgets
-import qs.Services
-import qs.Modules.Common.Functions
 import QtQuick
 import QtQuick.Effects
-import QtQuick.Layouts
-import QtQuick.Controls
-import Quickshell
-import Quickshell.Io
 
 Canvas { // Visualizer
     id: root

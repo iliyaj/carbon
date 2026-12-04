@@ -1,10 +1,5 @@
 import qs.Modules.Common
-import qs.Modules.Common.Functions
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
-import Quickshell
-import Quickshell.Io
 
 /**
  * Material 3 dialog button. See https://m3.material.io/components/dialogs/overview

@@ -1,6 +1,4 @@
 import qs.Modules.Common
-import qs.Modules.Common.Widgets
-import qs.Services
 import QtQuick
 import QtQuick.Layouts
 

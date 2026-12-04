@@ -1,14 +1,9 @@
 pragma ComponentBehavior: Bound
 
-import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
 import Quickshell
-import Quickshell.Wayland
-import Quickshell.Hyprland
 
 StyledListView { // Scrollable window
     id: root

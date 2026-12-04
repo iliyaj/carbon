@@ -2,7 +2,6 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import qs.Modules.Common
-import qs.Modules.Common.Functions
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -32,7 +31,7 @@ Singleton {
             level = 0
             return
         }
-        levelProcess.command = [`${Directories.scriptPath}/Audio/mic_level.py`, sourceName]
+        levelProcess.command = [Directories.scriptPath + "/Audio/mic_level.py", sourceName]
         levelProcess.running = true
     }
 

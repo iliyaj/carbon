@@ -1,5 +1,4 @@
 import qs.Modules.Common
-import qs.Modules.Common.Functions
 import QtQuick
 import QtQuick.Controls.Material
 import QtQuick.Controls

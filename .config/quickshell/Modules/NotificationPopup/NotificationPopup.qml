@@ -3,7 +3,6 @@ import qs.Modules.Common.Widgets
 import qs.Services
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland as HyprlandApi

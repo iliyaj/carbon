@@ -3,7 +3,6 @@ pragma Singleton
 import qs.Modules.Common
 import qs.Modules.Common.Functions
 import Quickshell
-import Quickshell.Io
 
 /**
  * - Eases fuzzy searching for applications by name

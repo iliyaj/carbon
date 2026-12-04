@@ -1,10 +1,8 @@
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Services
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell.Widgets
 
 // Material 3 slider. See https://m3.material.io/components/sliders/overview
 Slider {

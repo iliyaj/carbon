@@ -1,12 +1,7 @@
 import qs.Modules.Common
-import qs.Services
 import qs.Modules.Common.Functions
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Effects
 import QtQuick.Layouts
-import Quickshell
-import Quickshell.Services.Notifications
 
 RippleButton { // Expand button
     id: root

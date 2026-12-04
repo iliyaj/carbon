@@ -1,6 +1,5 @@
 import qs.Modules.Common
 import QtQuick
-import QtQuick.Controls
 
 /**
  * Does not include visual layout, but includes the easily neglected colors.

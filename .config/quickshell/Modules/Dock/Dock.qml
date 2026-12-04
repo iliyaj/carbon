@@ -4,12 +4,8 @@ import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Effects
 import QtQuick.Layouts
-import Quickshell.Io
 import Quickshell
-import Quickshell.Widgets
 import Quickshell.Wayland
 import Quickshell.Hyprland as HyprlandApi
 

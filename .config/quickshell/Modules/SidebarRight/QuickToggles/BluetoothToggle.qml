@@ -1,4 +1,3 @@
-import "../"
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
@@ -15,7 +14,7 @@ QuickToggleButton {
         toggleBluetooth.running = true
     }
     altAction: () => {
-        Quickshell.execDetached(["bash", "-c", `${ConfigOptions.apps.bluetooth}`])
+        Quickshell.execDetached(["bash", "-c", ConfigOptions.apps.bluetooth])
         HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
     }
     Process {

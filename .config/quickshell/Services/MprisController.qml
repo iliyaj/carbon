@@ -69,7 +69,8 @@ Singleton {
     function coverArtFilePath(artUrl: string): string {
         if (isDirectCoverArt(artUrl)) // no download needed
             return artUrl
-        return `${Directories.coverArt}/${Qt.md5(artUrl)}.jpg`
+        const directory = Directories.coverArt
+        return `${directory}/${Qt.md5(artUrl)}.jpg`
     }
 
     function isDirectCoverArt(artUrl: string): bool {

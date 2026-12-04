@@ -1,15 +1,9 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell
-import Quickshell.Io
-import Quickshell.Hyprland
-import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Modules.Common.Functions
 
 Flow {
     id: root

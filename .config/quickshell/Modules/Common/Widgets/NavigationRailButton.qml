@@ -4,7 +4,6 @@ import qs.Modules.Common.Functions
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell.Io
 
 TabButton {
     id: root

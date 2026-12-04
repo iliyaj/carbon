@@ -1,18 +1,11 @@
 pragma ComponentBehavior: Bound
 
 import qs.Modules.Common
-import qs.Modules.Common.Widgets
-import qs.Services
 import qs.Modules.Common.Functions
 import Qt5Compat.GraphicalEffects
-import Qt.labs.platform
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import Quickshell.Widgets
-import Quickshell.Hyprland
 
 Rectangle {
     id: root
@@ -59,9 +52,12 @@ Rectangle {
 
     Process {
         id: decodeImageProcess
-        command: ["bash", "-c",
-            `[ -f ${root.imageDecodeFilePath} ] || echo '${StringUtils.shellSingleQuoteEscape(root.entry)}' | cliphist decode > '${root.imageDecodeFilePath}'`
-        ]
+        command: {
+            const escapedEntry = StringUtils.shellSingleQuoteEscape(root.entry)
+            return ["bash", "-c",
+                `[ -f ${root.imageDecodeFilePath} ] || echo '${escapedEntry}' | cliphist decode > '${root.imageDecodeFilePath}'`
+            ]
+        }
         onExited: (exitCode, exitStatus) => {
             if (exitCode === 0) {
                 root.source = root.imageDecodeFilePath

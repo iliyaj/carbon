@@ -3,12 +3,10 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Widgets
 import Quickshell.Hyprland
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Modules.Common.Functions
 
 ContentPage {
     baseWidth: 550

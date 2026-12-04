@@ -4,10 +4,7 @@ import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Hyprland
 import Quickshell.Services.SystemTray
-import Quickshell.Wayland
-import Quickshell.Widgets
 
 // TODO: More fancy animation
 Item {

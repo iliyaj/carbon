@@ -3,10 +3,8 @@ import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.Common.Functions
 import Qt5Compat.GraphicalEffects
-import Qt.labs.platform
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -307,8 +305,9 @@ Item { // Wrapper
                                     clickActionName: "",
                                     type: `#${entry.match(/^\s*(\S+)/)?.[1] || ""}`,
                                     execute: () => {
+                                        const escapedEntry = StringUtils.shellSingleQuoteEscape(entry)
                                         Quickshell.execDetached(
-                                            ["bash", "-c", `echo '${StringUtils.shellSingleQuoteEscape(entry)}' | cliphist decode | wl-copy`]
+                                            ["bash", "-c", `echo '${escapedEntry}' | cliphist decode | wl-copy`]
                                         );
                                     }
                                 };

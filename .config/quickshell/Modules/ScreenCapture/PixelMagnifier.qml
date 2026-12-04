@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import qs.Modules.Common
 import QtQuick
-import QtQuick.Controls
 
 Rectangle {
     id: root

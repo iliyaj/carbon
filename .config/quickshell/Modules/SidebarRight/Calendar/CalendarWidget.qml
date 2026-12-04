@@ -4,7 +4,6 @@ import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.SidebarRight.Calendar
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 
 Item {

@@ -1,6 +1,5 @@
 import qs.Modules.Common
 import QtQuick
-import Quickshell
 
 /**
  * Recreation of GTK revealer. Expects one single child.

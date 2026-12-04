@@ -49,7 +49,7 @@ Scope {
             if (!cavaProc.running)
                 root.visualizerPoints = []
         }
-        command: ["cava", "-p", `${FileUtils.trimFileProtocol(Directories.config)}/quickshell/Scripts/Cava/raw-output-config.conf`]
+        command: ["cava", "-p", FileUtils.trimFileProtocol(Directories.config) + "/quickshell/Scripts/Cava/raw-output-config.conf"]
         stdout: SplitParser {
             onRead: data => {
                 const points = data.split(";").map(point => parseFloat(point.trim())).filter(point => !isNaN(point))

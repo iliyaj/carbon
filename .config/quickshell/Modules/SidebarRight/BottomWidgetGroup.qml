@@ -3,12 +3,10 @@ pragma ComponentBehavior: Bound
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
-import "./Calendar"
+import qs.Modules.SidebarRight.Calendar
 import qs.Modules.SidebarRight.Notes
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell
 
 Rectangle {
     id: root

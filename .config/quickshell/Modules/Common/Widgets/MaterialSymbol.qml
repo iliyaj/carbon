@@ -1,6 +1,5 @@
 import qs.Modules.Common
 import QtQuick
-import QtQuick.Layouts
 
 Text {
     id: root

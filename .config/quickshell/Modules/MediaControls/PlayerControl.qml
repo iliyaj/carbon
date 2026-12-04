@@ -10,7 +10,6 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Mpris
-import Quickshell.Widgets
 
 Item { // Player instance
     id: playerController

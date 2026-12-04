@@ -4,7 +4,6 @@ import qs.Modules.Common
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell
 
 ColumnLayout {
     id: root

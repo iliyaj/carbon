@@ -4,8 +4,6 @@ import qs.Services
 import qs.Modules.Common.Functions
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
-import Quickshell.Io
 import Quickshell.Services.Mpris
 import Quickshell.Hyprland as HyprlandApi
 

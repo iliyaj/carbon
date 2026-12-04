@@ -2,7 +2,6 @@ import qs.Modules.Common.Widgets
 import qs.Modules.Common
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 
 RippleButton {
     id: root

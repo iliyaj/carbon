@@ -1,8 +1,5 @@
-import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Services
-import "../"
-import Quickshell
 
 QuickToggleButton {
     toggled: NightLight.enabled

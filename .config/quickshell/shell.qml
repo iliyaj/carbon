@@ -23,8 +23,6 @@ import "./Modules/Session/"
 import "./Modules/SidebarLeft/"
 import "./Modules/SidebarRight/"
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
 import QtQuick.Window
 import Quickshell
 import Quickshell.Io

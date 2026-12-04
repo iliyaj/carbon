@@ -2,7 +2,6 @@ import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
 import qs.Modules.Common.Functions
-import "../"
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -15,7 +14,8 @@ QuickToggleButton {
         toggleNetwork.running = true
     }
     altAction: () => {
-        Quickshell.execDetached(["bash", "-c", `${Network.ethernet ? ConfigOptions.apps.networkEthernet : ConfigOptions.apps.network}`])
+        const command = Network.ethernet ? ConfigOptions.apps.networkEthernet : ConfigOptions.apps.network
+        Quickshell.execDetached(["bash", "-c", command])
         HyprlandApi.Hyprland.dispatch("hl.dsp.global([[quickshell:sidebarRightClose]])")
     }
     Process {

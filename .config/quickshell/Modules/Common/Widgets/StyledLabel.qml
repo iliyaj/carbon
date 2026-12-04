@@ -1,7 +1,6 @@
 import qs.Modules.Common
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 
 Label {
     renderType: Text.NativeRendering

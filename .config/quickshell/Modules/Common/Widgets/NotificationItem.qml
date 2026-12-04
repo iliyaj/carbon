@@ -3,14 +3,9 @@ pragma ComponentBehavior: Bound
 import qs.Modules.Common
 import qs.Services
 import qs.Modules.Common.Functions
-import Qt5Compat.GraphicalEffects
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Io
-import Quickshell.Widgets
 import Quickshell.Hyprland as HyprlandApi
 import Quickshell.Services.Notifications
 
