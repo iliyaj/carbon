@@ -14,7 +14,6 @@ Scope {
     readonly property bool recording: recorderProcess.running
     readonly property bool selectingRegion: regionChooser.active
     readonly property string recorderUnit: "carbon-screen-recorder.service"
-    property bool stopRequested: false
     property var pendingCommand: []
     property string outputPath: ""
     readonly property bool recordingVoice: voiceProcess.running
@@ -82,9 +81,8 @@ Scope {
     }
 
     function stopRecording(): void {
-        stopRequested = true
         // The transient service outlives this QML generation long enough to finalise the file.
-        Quickshell.execDetached(["systemctl", "--user", "kill", "--kill-who=main", "--signal=SIGINT", recorderUnit])
+        Quickshell.execDetached(["systemctl", "--user", "stop", "--no-block", recorderUnit])
     }
 
     function toggleVoice(): void {
@@ -116,16 +114,22 @@ Scope {
     }
 
     function supervisedCommand(unit: string, command: var): var {
-        return [
+        const serviceArguments = [
             "systemd-run",
             "--user",
             `--unit=${unit}`,
             "--collect",
             "--quiet",
             "--wait",
-            "--service-type=exec",
-            "--"
-        ].concat(command)
+            "--service-type=exec"
+        ]
+        if (unit === recorderUnit) {
+            // Let the audio wrapper clean up its mixing modules before systemd kills the cgroup.
+            serviceArguments.push("--property=KillMode=mixed", "--property=KillSignal=SIGINT",
+                "--property=TimeoutStopSec=15s", "--property=TimeoutStopFailureMode=abort",
+                "--property=WatchdogSignal=SIGUSR1", "--property=TimeoutAbortSec=5s")
+        }
+        return serviceArguments.concat(["--"], command)
     }
 
     function microphoneName(): string {
@@ -188,7 +192,6 @@ Scope {
 
             recorderProcess.command = root.supervisedCommand(root.recorderUnit, root.pendingCommand)
             root.pendingCommand = []
-            root.stopRequested = false
             recorderProcess.running = true
         }
     }
@@ -223,11 +226,10 @@ Scope {
         }
         onStarted: root.notify("Starting recording", root.outputPath.split("/").pop())
         onExited: (exitCode, exitStatus) => {
-            if (root.stopRequested || exitCode === 0)
+            if (exitCode === 0 && exitStatus === 0) // QProcess::NormalExit
                 root.notify("Recording stopped", "The recording was saved")
             else
-                root.notify("Recording failed", `The recorder exited with code ${exitCode}`)
-            root.stopRequested = false
+                root.notify("Recording failed", "The recorder did not finish successfully. Check the recorder service log for details.")
         }
     }
 

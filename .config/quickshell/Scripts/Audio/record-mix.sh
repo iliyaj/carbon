@@ -28,18 +28,24 @@ load_module() {
     loaded_modules+=("$id")
 }
 
+load_loopback() {
+    # PipeWire can report a successful module load even when the source is missing.
+    pactl -- get-source-mute "$1" >/dev/null 2>&1 &&
+        load_module module-loopback source="$1" sink="$sink_name" latency_msec=20
+}
+
 if ! load_module module-null-sink sink_name="$sink_name" sink_properties=device.description=CarbonRecordingMix; then
     echo "record-mix: could not create the mixing sink" >&2
     exit 1
 fi
 
 mixed_streams=0
-if load_module module-loopback source="$mic_source" sink="$sink_name" latency_msec=20; then
+if load_loopback "$mic_source"; then
     mixed_streams=$((mixed_streams + 1))
 else
     echo "record-mix: could not capture the microphone '$mic_source'" >&2
 fi
-if load_module module-loopback source="$monitor_source" sink="$sink_name" latency_msec=20; then
+if load_loopback "$monitor_source"; then
     mixed_streams=$((mixed_streams + 1))
 else
     echo "record-mix: could not capture the desktop audio '$monitor_source'" >&2
@@ -57,6 +63,13 @@ forward_stop() { # so wf-recorder finalises the file
     kill -INT "$recorder_pid" 2>/dev/null
 }
 trap forward_stop INT TERM
+
+abort_stop() { # systemd's stop deadline expired
+    kill -KILL "$recorder_pid" 2>/dev/null
+    wait "$recorder_pid" 2>/dev/null
+    exit 1
+}
+trap abort_stop USR1
 
 wait "$recorder_pid"
 status=$?
