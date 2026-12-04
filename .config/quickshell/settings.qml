@@ -12,14 +12,10 @@ import QtQuick.Window
 import qs.Services
 import qs.Modules.Common
 import qs.Modules.Common.Widgets
-import qs.Modules.Common.Functions
 
 ApplicationWindow {
     id: root
-    property string firstRunFilePath: FileUtils.trimFileProtocol(`${Directories.state}/user/first_run.txt`)
-    property string firstRunFileContent: "This file is just here to confirm you've been greeted :>"
     property real contentPadding: Appearance.spacing.md
-    property bool showNextTime: false
     property var pages: [
         {
             name: "Style",

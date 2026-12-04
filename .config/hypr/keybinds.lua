@@ -75,8 +75,6 @@ hl.bind("SUPER + K", hl.dsp.global("quickshell:oskToggle"),
 hl.bind("CTRL + ALT + Delete", hl.dsp.global("quickshell:sessionToggle"),
     { description = "Shell: Toggle session menu" })
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd(qs_alive .. " || pkill wlogout || wlogout -p layer-shell"))
-hl.bind("SHIFT + SUPER + ALT + Slash",
-    hl.dsp.exec_cmd("qs -p " .. home .. "/.config/quickshell/welcome.qml"))
 
 -- Brightness and volume repeat while held; the session lock blocks every global bind.
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("qs ipc call brightness increment || brightnessctl s 5%+"),

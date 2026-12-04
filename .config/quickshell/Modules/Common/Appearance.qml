@@ -21,7 +21,7 @@ Singleton {
     property real contentTransparency: ConfigOptions?.appearance.transparency ? (m3colors.darkmode ? 0.55 : 0.55) : 0
 
     m3colors: QtObject {
-        property bool darkmode: false
+        property bool darkmode: true
         property bool transparent: false
         property color m3primary_paletteKeyColor: "#91689E"
         property color m3secondary_paletteKeyColor: "#837186"

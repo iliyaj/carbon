@@ -7,7 +7,18 @@ Before=nagame.service
 [Service]
 Type=simple
 ExecStart=/usr/bin/awww-daemon --format argb
-ExecStartPost=/usr/bin/sh -c 'wallpaper=$$(cat "$${XDG_STATE_HOME:-%h/.local/state}/quickshell/user/current-wallpaper" 2>/dev/null); [ -f "$$wallpaper" ] || exit 0; for i in $$(seq 1 30); do /usr/bin/awww img "$$wallpaper" --transition-type none && exit 0; sleep 0.5; done; exit 0'
+# A fresh session needs the default wallpaper and its generated theme.
+ExecStartPost=-/usr/bin/sh -c 'wallpaper=$$(cat "$${XDG_STATE_HOME:-%h/.local/state}/quickshell/user/current-wallpaper" 2>/dev/null); \
+    for i in $$(seq 1 30); do \
+        if [ -f "$$wallpaper" ]; then \
+            /usr/bin/awww img "$$wallpaper" --transition-type none && exit 0; \
+        elif current=$$(/usr/bin/awww query) && [ -n "$$current" ]; then \
+            case "$$current" in *"image: "*) exit 0;; esac; \
+            shell_config="$${XDG_CONFIG_HOME:-%h/.config}/quickshell"; \
+            exec "$$shell_config/Scripts/Colors/theme.py" "$$shell_config/Assets/Images/default-wallpaper.webp"; \
+        fi; \
+        sleep 0.5; \
+    done; exit 0'
 Restart=always
 RestartSec=2
 CacheDirectory=awww

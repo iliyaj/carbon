@@ -79,7 +79,6 @@ ShellRoot {
         void ScreenClip.busy
         void ScreenPins.owned
         Cliphist.refresh()
-        FirstRunExperience.load()
     }
 
     Connections {

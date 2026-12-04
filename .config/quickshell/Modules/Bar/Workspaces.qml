@@ -182,7 +182,10 @@ Item {
                             return winArea > maxArea ? win : maxWin
                         }, null)
                     }
-                    property var mainAppIconSource: Quickshell.iconPath(AppSearch.guessIcon(biggestWindow?.class), "image-missing")
+                    readonly property string mainAppIconSource: {
+                        const icon = AppSearch.guessIcon(biggestWindow?.class)
+                        return icon === "image-missing" ? "" : Quickshell.iconPath(icon, true)
+                    }
 
                     StyledText { // Workspace number text
                         opacity: GlobalStates.workspaceShowNumbers
@@ -244,6 +247,16 @@ Item {
 
                             source: workspaceButtonBackground.mainAppIconSource
                             implicitSize: (!GlobalStates.workspaceShowNumbers && ConfigOptions?.bar.workspaces.showAppIcons) ? root.workspaceIconSize : root.workspaceIconSizeShrinked
+
+                            MaterialSymbol {
+                                anchors.centerIn: parent
+                                visible: !workspaceButtonBackground.mainAppIconSource
+                                iconSize: mainAppIcon.implicitSize
+                                text: "web_asset"
+                                color: root.monitor?.activeWorkspace?.id === button.workspaceValue
+                                    ? Appearance.m3colors.m3onPrimary
+                                    : Appearance.m3colors.m3onSecondaryContainer
+                            }
 
                             Behavior on opacity {
                                 animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)

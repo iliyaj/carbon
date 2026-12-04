@@ -121,7 +121,7 @@ def virtualenv_python() -> Path:
 
 def current_mode() -> str:
     result = run(["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"], check=False, capture=True)
-    return "dark" if result.stdout.strip().strip("'") == "prefer-dark" else "light"
+    return "light" if result.stdout.strip().strip("'") == "prefer-light" else "dark"
 
 
 def set_mode(mode: str) -> None:
